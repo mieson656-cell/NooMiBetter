@@ -16,7 +16,12 @@ namespace NooMiBetter
         public static List<ObstacleDefinition> Load(string name) {
             string json = PlayerPrefs.GetString("nmb_map_" + Safe(name), "");
             if (string.IsNullOrEmpty(json)) return new List<ObstacleDefinition>();
-            return JsonUtility.FromJson<MapData>(json).obstacles;
+            try {
+                var data = JsonUtility.FromJson<MapData>(json);
+                return data != null && data.obstacles != null ? data.obstacles : new List<ObstacleDefinition>();
+            } catch (Exception) {
+                return new List<ObstacleDefinition>();
+            }
         }
         private static string Safe(string value) {
             if (string.IsNullOrWhiteSpace(value)) return "untitled";

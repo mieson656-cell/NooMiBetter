@@ -9,7 +9,7 @@
 - Touch HUD controls and keyboard controls for desktop testing.
 
 ## Creation and progression
-- Quick Map Workshop: add up to 300 procedural obstacles, save and reload the local map.
+- Quick Map Workshop: place up to 300 obstacles by tapping the floor, select and drag them, rotate, resize, delete, save and reload the local map.
 - Replay capture/playback prototype.
 - Cosmetic colour shop, generated texture pattern and local wallet.
 - Local achievement flags for landing milestones.
@@ -23,5 +23,5 @@
 - Unity physics, controls, UI scaling and performance have not yet been play-tested on Android.
 - Map editor is a quick-build prototype, not a full drag/rotate/resize editor.
 - Parallel bars are currently visual course props; the main grab system is connected to the high-bar anchor.
-- Replay stores torso transforms only; full-body replay and replay library remain future work.
+- Replay now records and plays back all ragdoll body transforms; a persistent replay library remains future work.
 - Audio, campaign, tutorial, settings screens and full progression still need implementation.

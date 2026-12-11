@@ -2,7 +2,7 @@
 
 - Unity project target: 2022.3.62f1.
 - Source validation: GitHub Actions checks required files, JSON/XML, C# delimiters and gameplay source contracts.
-- Gameplay source added: independent hand grips, pump/tuck/trick controls, landing grades, follow camera, trampoline prototype and local quick-build map workshop.
+- Gameplay source added: independent hand grips, pump/tuck/trick controls, landing grades, follow camera, trampoline prototype, playable parallel-bars mode, movable/resizable map workshop and full-body replay prototype.
 - Multiplayer relay integration: source and server integration checks are present.
 - Unity Android APK: not built; the repository currently has no Unity license secret.
 - Device testing: not performed.

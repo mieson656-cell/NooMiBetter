@@ -33,6 +33,8 @@ assert "WorkshopSave.Save" in workshop and "WorkshopSave.Load" in workshop
 assert "items.Count >= 300" in workshop
 assert "AddObstacleAt" in workshop and "MoveSelected" in workshop
 assert "RotateSelected" in workshop and "DeleteSelected" in workshop
+assert "ScaleSelected" in workshop
+assert '"SIZE -"' in runtime and '"SIZE +"' in runtime
 assert "Physics.Raycast" in workshop
 assert "OnCollisionEnter" in trampoline and "gymnast.Bounce" in trampoline
 assert "IPointerDownHandler" in hold and "IPointerUpHandler" in hold

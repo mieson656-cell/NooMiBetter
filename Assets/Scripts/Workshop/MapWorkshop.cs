@@ -119,6 +119,19 @@ namespace NooMiBetter
             spawned[selectedIndex].transform.rotation = Quaternion.Euler(0, items[selectedIndex].rotation, 0);
         }
 
+        public void ScaleSelected(float factor)
+        {
+            if (selectedIndex < 0 || selectedIndex >= items.Count || factor <= 0f) return;
+            ObstacleDefinition data = items[selectedIndex];
+            data.scale = new Vector3(
+                Mathf.Clamp(data.scale.x * factor, .2f, 3f),
+                Mathf.Clamp(data.scale.y * factor, .2f, 2.5f),
+                Mathf.Clamp(data.scale.z * factor, .2f, 3f));
+            data.position.y = FloorY + data.scale.y * .5f;
+            spawned[selectedIndex].transform.localScale = data.scale;
+            spawned[selectedIndex].transform.position = data.position;
+        }
+
         public void DeleteSelected()
         {
             if (selectedIndex < 0 || selectedIndex >= spawned.Count) return;

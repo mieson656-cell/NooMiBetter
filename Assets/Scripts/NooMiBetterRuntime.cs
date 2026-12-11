@@ -132,6 +132,8 @@ namespace NooMiBetter
             Button(canvas.transform,"LOAD MAP",new Vector2(.8f,.65f),new Vector2(230,70),LoadWorkshop);
             Button(canvas.transform,"ROTATE BLOCK",new Vector2(.2f,.49f),new Vector2(260,70),RotateWorkshopBlock);
             Button(canvas.transform,"DELETE BLOCK",new Vector2(.8f,.49f),new Vector2(260,70),DeleteWorkshopBlock);
+            Button(canvas.transform,"SIZE -",new Vector2(.2f,.42f),new Vector2(220,65),ShrinkWorkshopBlock);
+            Button(canvas.transform,"SIZE +",new Vector2(.8f,.42f),new Vector2(220,65),GrowWorkshopBlock);
             Button(canvas.transform,"HIGH BAR",new Vector2(.18f,.57f),new Vector2(230,72),SetHighBar);
             Button(canvas.transform,"PARALLEL BARS",new Vector2(.5f,.57f),new Vector2(270,72),SetParallelBars);
             Button(canvas.transform,"TRAMPOLINE",new Vector2(.82f,.57f),new Vector2(230,72),SetTrampoline);
@@ -197,6 +199,8 @@ namespace NooMiBetter
         private void LoadWorkshop(){workshop.LoadMap();stateLabel.text="MAP LOADED — "+workshop.Count+" BLOCKS";}
         private void RotateWorkshopBlock(){workshop.RotateSelected();stateLabel.text="SELECTED BLOCK ROTATED";}
         private void DeleteWorkshopBlock(){workshop.DeleteSelected();stateLabel.text="BLOCK DELETED";}
+        private void ShrinkWorkshopBlock(){workshop.ScaleSelected(.85f);stateLabel.text="BLOCK RESIZED";}
+        private void GrowWorkshopBlock(){workshop.ScaleSelected(1.15f);stateLabel.text="BLOCK RESIZED";}
         private void ToggleReplay()
         {
             if(!recordingReplay){replay.Begin();recordingReplay=true;stateLabel.text="REPLAY RECORDING";}
