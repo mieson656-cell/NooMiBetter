@@ -18,7 +18,11 @@ namespace NooMiBetter
         Material gymnastMaterial;
         int coins,score;
         bool airborne;
-        float flightTime,nextNetworkSend;
+        float flightTime,nextNetworkSend,flightRotation,lastFlightAngle;
+        SwingMotor swingMotor;
+        LandingDetector landingDetector;
+        GymnastCameraRig cameraRig;
+        bool landingInProgress;
 
         private void Awake()
         {
@@ -63,6 +67,9 @@ namespace NooMiBetter
             bar.transform.localScale=new Vector3(.07f,2.3f,.07f);bar.GetComponent<Renderer>().material=Mat(new Color(.15f,.8f,1));
             gymnastMaterial=Mat(new Color(.55f,.3f,1));
             gymnast=gameObject.AddComponent<RagdollController>();gymnast.Build(new Vector3(0,.25f,0),transform,gymnastMaterial);
+            swingMotor=gameObject.AddComponent<SwingMotor>();swingMotor.gymnast=gymnast;
+            landingDetector=gameObject.AddComponent<LandingDetector>();landingDetector.gymnast=gymnast;
+            cameraRig=camera.gameObject.AddComponent<GymnastCameraRig>();cameraRig.target=gymnast.Torso.transform;
         }
         private void BuildHud()
         {
@@ -76,6 +83,10 @@ namespace NooMiBetter
             Button(canvas.transform,"FLIP",new Vector2(.17f,.14f),new Vector2(220,105),Flip);
             Button(canvas.transform,"GRAB / RELEASE",new Vector2(.5f,.14f),new Vector2(390,105),ToggleGrab);
             Button(canvas.transform,"RESET",new Vector2(.83f,.14f),new Vector2(220,105),ResetPlayer);
+            Button(canvas.transform,"PUMP",new Vector2(.18f,.25f),new Vector2(210,82),Pump);
+            Button(canvas.transform,"TUCK",new Vector2(.5f,.25f),new Vector2(210,82),ToggleTuck);
+            Button(canvas.transform,"RELEASE L",new Vector2(.18f,.34f),new Vector2(210,78),ReleaseLeft);
+            Button(canvas.transform,"RELEASE R",new Vector2(.82f,.34f),new Vector2(210,78),ReleaseRight);
             Button(canvas.transform,"LOW POWER",new Vector2(.5f,.075f),new Vector2(330,75),TogglePerformance);
             roomInput=Input(canvas.transform,"ROOM CODE",new Vector2(.5f,.045f),new Vector2(300,70));
             Button(canvas.transform,"CREATE ROOM",new Vector2(.22f,.045f),new Vector2(260,75),CreateRoom);
@@ -149,11 +160,31 @@ namespace NooMiBetter
         }
         private void ToggleGrab()
         {
-            if(gymnast.IsAttached){gymnast.Release();airborne=true;flightTime=0;stateLabel.text="RELEASED — CONTROL YOUR LANDING";}
-            else{gymnast.Grab();airborne=false;stateLabel.text="GRABBED";}
+            if(gymnast.IsAttached){ReleaseBoth();}
+            else{gymnast.Grab();landingDetector.Arm();stateLabel.text="GRABBED — PUMP TO BUILD SPEED";}
         }
-        private void Flip(){gymnast.AddTrickImpulse(10);score+=100;scoreLabel.text="SCORE  "+score;}
-        private void ResetPlayer(){gymnast.ResetBody(new Vector3(0,.25f,0));airborne=false;flightTime=0;stateLabel.text="READY";}
+        private void ReleaseBoth()
+        {
+            gymnast.Release();airborne=true;flightTime=0f;flightRotation=0f;
+            lastFlightAngle=gymnast.Torso.rotation.eulerAngles.z;landingInProgress=false;
+            landingDetector.Arm();stateLabel.text="RELEASED — CONTROL YOUR LANDING";
+        }
+        private void ReleaseLeft()
+        {
+            if(gymnast.IsLeftAttached){if(gymnast.IsRightAttached)gymnast.ReleaseLeft();else ReleaseBoth();}
+            else gymnast.GrabLeft();
+            if(!gymnast.IsAttached && !airborne)ReleaseBoth();
+        }
+        private void ReleaseRight()
+        {
+            if(gymnast.IsRightAttached){if(gymnast.IsLeftAttached)gymnast.ReleaseRight();else ReleaseBoth();}
+            else gymnast.GrabRight();
+            if(!gymnast.IsAttached && !airborne)ReleaseBoth();
+        }
+        private void Pump(){gymnast.Pump(1f);stateLabel.text="PUMP — BUILDING MOMENTUM";}
+        private void ToggleTuck(){gymnast.SetTucked(!gymnast.IsTucked);stateLabel.text=gymnast.IsTucked?"TUCK POSITION":"EXTENDED POSITION";}
+        private void Flip(){gymnast.ApplyTrick(1f);stateLabel.text="FORWARD ROTATION";}
+        private void ResetPlayer(){gymnast.ResetBody(new Vector3(0,.25f,0));airborne=false;flightTime=0;flightRotation=0;landingInProgress=false;landingDetector.Arm();stateLabel.text="READY";}
         private void TogglePerformance()
         {
             bool low=PlayerPrefs.GetInt("nmb_low_power",0)==0;PerformanceSettings.ApplyLowPower(low);
@@ -178,15 +209,23 @@ namespace NooMiBetter
             avatar.position=Vector3.Lerp(avatar.position,new Vector3(pose.x,pose.y,pose.z),.65f);
             avatar.rotation=Quaternion.Slerp(avatar.rotation,new Quaternion(pose.qx,pose.qy,pose.qz,pose.qw),.65f);
         }
+        private IEnumerator ResetAfterLanding(){yield return new WaitForSeconds(1.35f);ResetPlayer();}
         private void Update()
         {
-            if(airborne){
+            if(airborne && !landingInProgress){
                 flightTime+=Time.deltaTime;
-                if(gymnast.LowestY<-1.12f){
-                    int reward=flightTime>1.1f?15:5;coins+=reward;score+=reward*20;AchievementTracker.CountLanding(reward==15);
-                    PlayerPrefs.SetInt("nmb_coins",coins);PlayerPrefs.Save();
+                float angle=gymnast.Torso.rotation.eulerAngles.z;
+                flightRotation+=Mathf.Abs(Mathf.DeltaAngle(lastFlightAngle,angle));
+                lastFlightAngle=angle;
+                if(landingDetector.CheckLanding()){
+                    LandingGrade grade;
+                    int points=TrickScorer.Calculate(flightTime,flightRotation,gymnast.LowestPartVerticalSpeed,out grade);
+                    int reward=grade==LandingGrade.Perfect?20:grade==LandingGrade.Clean?10:2;
+                    coins+=reward;score+=points;AchievementTracker.CountLanding(grade==LandingGrade.Perfect);
+                    LocalProfile.AddCoins(reward);
                     walletLabel.text="COINS  "+coins;scoreLabel.text="SCORE  "+score;
-                    stateLabel.text=reward==15?"PERFECT LANDING  +15":"LANDING  +5";ResetPlayer();
+                    stateLabel.text=grade.ToString().ToUpperInvariant()+" LANDING  +"+points+" PTS";
+                    landingInProgress=true;StartCoroutine(ResetAfterLanding());
                 }
             }
             if(multiplayer!=null && multiplayer.Connected && Time.unscaledTime>=nextNetworkSend){
