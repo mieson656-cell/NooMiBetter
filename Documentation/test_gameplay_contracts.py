@@ -36,6 +36,8 @@ assert "RotateSelected" in workshop and "DeleteSelected" in workshop
 assert "ScaleSelected" in workshop
 assert '"SIZE -"' in runtime and '"SIZE +"' in runtime
 assert "Physics.Raycast" in workshop
+assert "IsPointerOverGameObject(Input.GetTouch(i).fingerId)" in workshop
+assert "Input.GetMouseButtonUp(0)) Select(-1)" not in workshop
 assert "OnCollisionEnter" in trampoline and "gymnast.Bounce" in trampoline
 assert "IPointerDownHandler" in hold and "IPointerUpHandler" in hold
 assert "gymnast.Pump(direction)" in hold

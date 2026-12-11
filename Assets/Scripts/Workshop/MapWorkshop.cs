@@ -47,7 +47,7 @@ namespace NooMiBetter
             if (!Active) return;
             if (Input.GetMouseButtonDown(0))
             {
-                if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()) return;
+                if (IsPointerOverUi()) return;
                 Ray ray = Camera.main != null ? Camera.main.ScreenPointToRay(Input.mousePosition) : new Ray();
                 RaycastHit hit;
                 if (Physics.Raycast(ray, out hit, 100f))
@@ -58,16 +58,26 @@ namespace NooMiBetter
                 MovePointerToGround(ray, true);
             }
             if (selectedIndex >= 0 && Input.GetMouseButton(0) &&
-                (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
+                !IsPointerOverUi())
             {
                 Ray ray = Camera.main != null ? Camera.main.ScreenPointToRay(Input.mousePosition) : new Ray();
                 MovePointerToGround(ray, false);
             }
-            if (Input.GetMouseButtonUp(0)) Select(-1);
             if (selectedIndex >= 0 && Mathf.Abs(Input.GetAxis("Mouse ScrollWheel")) > .001f)
                 RotateSelected(Input.GetAxis("Mouse ScrollWheel") * 45f);
             if (selectedIndex >= 0 && (Input.GetKeyDown(KeyCode.Delete) || Input.GetKeyDown(KeyCode.Backspace)))
                 DeleteSelected();
+        }
+
+        private bool IsPointerOverUi()
+        {
+            if (EventSystem.current == null) return false;
+            if (Input.touchCount > 0)
+            {
+                for (int i = 0; i < Input.touchCount; i++)
+                    if (EventSystem.current.IsPointerOverGameObject(Input.GetTouch(i).fingerId)) return true;
+            }
+            return EventSystem.current.IsPointerOverGameObject();
         }
 
         private void MovePointerToGround(Ray ray, bool create)
