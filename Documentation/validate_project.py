@@ -53,7 +53,7 @@ swing = (root / "Assets/Scripts/Gameplay/SwingMotor.cs").read_text(encoding="utf
 assert "OnReleased" in swing and "keyboardTuck" in swing
 hold = (root / "Assets/Scripts/Gameplay/HoldActionButton.cs").read_text(encoding="utf-8")
 assert "IPointerDownHandler" in hold and "IPointerUpHandler" in hold
-runtime_controls = ["PUMP", "TUCK", "RELEASE L", "RELEASE R", "WORKSHOP", "SAVE MAP", "LOAD MAP", "PARALLEL BARS", "ROTATE BLOCK", "DELETE BLOCK", "SIZE -", "SIZE +"]
+runtime_controls = ["PUMP", "TUCK", "RELEASE L", "RELEASE R", "WORKSHOP", "SAVE MAP", "LOAD MAP", "PARALLEL BARS", "ROTATE BLOCK", "DELETE BLOCK", "SIZE -", "SIZE +", "CLEAR MAP"]
 for control in runtime_controls:
     assert control in runtime, "Missing runtime control: " + control
 assert "com.noomibetter.game" in setup
