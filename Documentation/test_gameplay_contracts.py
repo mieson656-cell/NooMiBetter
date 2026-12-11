@@ -22,6 +22,8 @@ for method in ("SetHandAttached", "GrabLeft", "GrabRight", "ReleaseLeft", "Relea
 
 for key in ("KeyCode.Space", "KeyCode.LeftShift", "KeyCode.Q", "KeyCode.E", "KeyCode.A", "KeyCode.D"):
     assert key in swing, f"Missing keyboard binding: {key}"
+assert "OnReleased" in swing and "wasAttached&&!attached" in swing
+assert "keyboardTuck" in swing and "tuckPressed&&!keyboardTuck" in swing
 
 for control in ('"PUMP"', '"TUCK"', '"RELEASE L"', '"RELEASE R"', '"WORKSHOP"', '"SAVE MAP"', '"LOAD MAP"', '"HIGH BAR"', '"TRAMPOLINE"', '"PARALLEL BARS"', '"ROTATE BLOCK"', '"DELETE BLOCK"'):
     assert control in runtime, f"Missing UI control: {control}"
@@ -48,5 +50,7 @@ assert "new Vector3(-.5f,1.20f,0)" in ragdoll
 assert "BeginPlayback" in replay and "EndPlayback" in replay
 assert "frame.positions" in replay and "frame.rotations" in replay
 assert "replay.targets=gymnast.GetBodies()" in runtime
+assert "swingMotor.OnReleased+=HandleSwingReleased" in runtime
+assert "private void HandleSwingReleased()" in runtime
 
 print("PASS: ragdoll grips, swing input, touch controls, scoring, landing, workshop and trampoline contracts")

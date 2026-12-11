@@ -49,6 +49,8 @@ assert "SetHandAttached" in ragdoll and "GrabLeft" in ragdoll and "GrabRight" in
 assert "Pump(float direction)" in ragdoll and "SetTucked" in ragdoll and "Bounce(float impulse)" in ragdoll
 assert "GetBodies()" in ragdoll
 assert '"Left Foot"' in ragdoll and '"Right Foot"' in ragdoll
+swing = (root / "Assets/Scripts/Gameplay/SwingMotor.cs").read_text(encoding="utf-8")
+assert "OnReleased" in swing and "keyboardTuck" in swing
 hold = (root / "Assets/Scripts/Gameplay/HoldActionButton.cs").read_text(encoding="utf-8")
 assert "IPointerDownHandler" in hold and "IPointerUpHandler" in hold
 runtime_controls = ["PUMP", "TUCK", "RELEASE L", "RELEASE R", "WORKSHOP", "SAVE MAP", "LOAD MAP", "PARALLEL BARS", "ROTATE BLOCK", "DELETE BLOCK", "SIZE -", "SIZE +"]

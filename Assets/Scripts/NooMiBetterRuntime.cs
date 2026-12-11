@@ -73,6 +73,7 @@ namespace NooMiBetter
             gymnastMaterial=Mat(new Color(.55f,.3f,1));
             gymnast=gameObject.AddComponent<RagdollController>();gymnast.Build(new Vector3(0,.25f,0),transform,gymnastMaterial);
             swingMotor=gameObject.AddComponent<SwingMotor>();swingMotor.gymnast=gymnast;
+            swingMotor.OnReleased+=HandleSwingReleased;
             landingDetector=gameObject.AddComponent<LandingDetector>();landingDetector.gymnast=gymnast;
             cameraRig=camera.gameObject.AddComponent<GymnastCameraRig>();cameraRig.target=gymnast.Torso.transform;
             workshop=gameObject.AddComponent<MapWorkshop>();
@@ -227,6 +228,13 @@ namespace NooMiBetter
             if(trampolineMode){stateLabel.text="GRAB IS ONLY AVAILABLE ON THE BARS";return;}
             if(gymnast.IsAttached){ReleaseBoth();}
             else{gymnast.Grab();landingDetector.Arm();stateLabel.text="GRABBED — PUMP TO BUILD SPEED";}
+        }
+        private void HandleSwingReleased()
+        {
+            if(airborne)return;
+            airborne=true;flightTime=0f;flightRotation=0f;
+            lastFlightAngle=gymnast.Torso.rotation.eulerAngles.z;landingInProgress=false;
+            landingDetector.Arm();stateLabel.text="RELEASED — CONTROL YOUR LANDING";
         }
         private void ReleaseBoth()
         {
