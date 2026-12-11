@@ -16,6 +16,7 @@ required = [
     "Assets/Scripts/Gameplay/LandingDetector.cs",
     "Assets/Scripts/Gameplay/GymnastCameraRig.cs",
     "Assets/Scripts/Gameplay/TrampolinePad.cs",
+    "Assets/Scripts/Gameplay/HoldActionButton.cs",
     "Assets/Scripts/Workshop/MapWorkshop.cs",
     "Assets/Scripts/Systems/AchievementTracker.cs",
     "Assets/Editor/NooMiBetterProjectSetup.cs",
@@ -44,6 +45,8 @@ assert "AndroidApiLevel29" in setup and "AndroidArchitecture.ARM64" in setup
 ragdoll = (root / "Assets/Scripts/Physics/RagdollController.cs").read_text(encoding="utf-8")
 assert "SetHandAttached" in ragdoll and "GrabLeft" in ragdoll and "GrabRight" in ragdoll
 assert "Pump(float direction)" in ragdoll and "SetTucked" in ragdoll and "Bounce(float impulse)" in ragdoll
+hold = (root / "Assets/Scripts/Gameplay/HoldActionButton.cs").read_text(encoding="utf-8")
+assert "IPointerDownHandler" in hold and "IPointerUpHandler" in hold
 runtime_controls = ["PUMP", "TUCK", "RELEASE L", "RELEASE R", "WORKSHOP", "SAVE MAP", "LOAD MAP"]
 for control in runtime_controls:
     assert control in runtime, "Missing runtime control: " + control

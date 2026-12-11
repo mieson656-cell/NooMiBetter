@@ -106,8 +106,10 @@ namespace NooMiBetter
             Button(canvas.transform,"FLIP",new Vector2(.17f,.14f),new Vector2(220,105),Flip);
             Button(canvas.transform,"GRAB / RELEASE",new Vector2(.5f,.14f),new Vector2(390,105),ToggleGrab);
             Button(canvas.transform,"RESET",new Vector2(.83f,.14f),new Vector2(220,105),ResetPlayer);
-            Button(canvas.transform,"PUMP",new Vector2(.18f,.25f),new Vector2(210,82),Pump);
-            Button(canvas.transform,"TUCK",new Vector2(.5f,.25f),new Vector2(210,82),ToggleTuck);
+            var pumpButton=Button(canvas.transform,"PUMP",new Vector2(.18f,.25f),new Vector2(210,82),Pump);
+            var pumpHold=pumpButton.gameObject.AddComponent<HoldActionButton>();pumpHold.gymnast=gymnast;pumpHold.action=HoldActionButton.HoldAction.Pump;
+            var tuckButton=Button(canvas.transform,"TUCK",new Vector2(.5f,.25f),new Vector2(210,82),ToggleTuck);
+            var tuckHold=tuckButton.gameObject.AddComponent<HoldActionButton>();tuckHold.gymnast=gymnast;tuckHold.action=HoldActionButton.HoldAction.Tuck;
             Button(canvas.transform,"RELEASE L",new Vector2(.18f,.34f),new Vector2(210,78),ReleaseLeft);
             Button(canvas.transform,"RELEASE R",new Vector2(.82f,.34f),new Vector2(210,78),ReleaseRight);
             Button(canvas.transform,"LOW POWER",new Vector2(.5f,.075f),new Vector2(330,75),TogglePerformance);
@@ -132,13 +134,14 @@ namespace NooMiBetter
             var t=go.GetComponent<Text>();t.font=Resources.GetBuiltinResource<Font>("Arial.ttf");
             t.text=value;t.fontSize=size;t.color=Color.white;t.alignment=TextAnchor.MiddleCenter;return t;
         }
-        private void Button(Transform parent,string title,Vector2 anchor,Vector2 dimensions,UnityEngine.Events.UnityAction action)
+        private UnityEngine.UI.Button Button(Transform parent,string title,Vector2 anchor,Vector2 dimensions,UnityEngine.Events.UnityAction action)
         {
             var go=new GameObject(title,typeof(RectTransform),typeof(Image),typeof(UnityEngine.UI.Button));go.transform.SetParent(parent,false);
             var rect=go.GetComponent<RectTransform>();rect.anchorMin=rect.anchorMax=anchor;rect.sizeDelta=dimensions;
             var image=go.GetComponent<Image>();image.color=new Color(.1f,.17f,.29f,.96f);
             var button=go.GetComponent<UnityEngine.UI.Button>();button.targetGraphic=image;button.onClick.AddListener(action);
             var label=Label(go.transform,title,20,new Vector2(.5f,.5f),dimensions);label.rectTransform.sizeDelta=dimensions;
+            return button;
         }
         private InputField Input(Transform parent,string placeholder,Vector2 anchor,Vector2 dimensions)
         {

@@ -14,6 +14,7 @@ scorer = read("Assets/Scripts/Gameplay/TrickScorer.cs")
 landing = read("Assets/Scripts/Gameplay/LandingDetector.cs")
 workshop = read("Assets/Scripts/Workshop/MapWorkshop.cs")
 trampoline = read("Assets/Scripts/Gameplay/TrampolinePad.cs")
+hold = read("Assets/Scripts/Gameplay/HoldActionButton.cs")
 
 for method in ("SetHandAttached", "GrabLeft", "GrabRight", "ReleaseLeft", "ReleaseRight", "Pump(float direction)", "SetTucked", "ApplyTrick", "Bounce"):
     assert method in ragdoll, f"Missing ragdoll gameplay contract: {method}"
@@ -30,5 +31,7 @@ assert "CheckLanding" in landing and "HasLanded" in landing
 assert "WorkshopSave.Save" in workshop and "WorkshopSave.Load" in workshop
 assert "items.Count>=300" in workshop
 assert "OnCollisionEnter" in trampoline and "gymnast.Bounce" in trampoline
+assert "IPointerDownHandler" in hold and "IPointerUpHandler" in hold
+assert "gymnast.Pump(direction)" in hold
 
 print("PASS: ragdoll grips, swing input, touch controls, scoring, landing, workshop and trampoline contracts")

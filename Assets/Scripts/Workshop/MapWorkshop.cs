@@ -10,7 +10,8 @@ namespace NooMiBetter {
   public void AddObstacle(){
    if(!Active||items.Count>=300)return;
    float x=Random.Range(-2.5f,2.5f);
-   var data=new ObstacleDefinition{position=new Vector3(x,-.45f,Random.Range(-1.5f,1.5f)),scale=new Vector3(Random.Range(.35f,.9f),Random.Range(.25f,.8f),.45f),color=new Color(Random.value,Random.value,Random.value)};
+   Vector3 scale=new Vector3(Random.Range(.35f,.9f),Random.Range(.25f,.8f),.45f);
+   var data=new ObstacleDefinition{position=new Vector3(x,-1.225f+scale.y*.5f,Random.Range(-1.5f,1.5f)),scale=scale,color=new Color(Random.value,Random.value,Random.value)};
    items.Add(data);Spawn(data);
   }
   private void Spawn(ObstacleDefinition data){
