@@ -38,6 +38,8 @@ for xml_file in (root / "Assets").rglob("*.xml"):
 
 runtime = (root / "Assets/Scripts/NooMiBetterRuntime.cs").read_text(encoding="utf-8")
 setup = (root / "Assets/Editor/NooMiBetterProjectSetup.cs").read_text(encoding="utf-8")
+assert "using UnityEngine.EventSystems" in runtime
+assert "StandaloneInputModule" in runtime
 assert "class NooMiBetterApp" in runtime
 assert "RagdollController" in runtime and "MultiplayerRelayClient" in runtime
 assert "TexturePatternGenerator" in runtime and "ReplayRecorder" in runtime

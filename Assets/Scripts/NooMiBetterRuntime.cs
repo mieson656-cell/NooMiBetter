@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 
 namespace NooMiBetter
 {
@@ -34,7 +35,7 @@ namespace NooMiBetter
         {
             PerformanceSettings.ApplyLowPower(PlayerPrefs.GetInt("nmb_low_power",0)==1);
             BuildWorld();BuildHud();
-            replay=gameObject.AddComponent<ReplayRecorder>();replay.target=gymnast.Torso;
+            replay=gameObject.AddComponent<ReplayRecorder>();replay.target=gymnast.Torso;replay.enabled=false;
             ApplySkin();
             multiplayer=gameObject.AddComponent<MultiplayerRelayClient>();
             multiplayer.OnRemotePose+=OnRemotePose;
@@ -96,6 +97,7 @@ namespace NooMiBetter
         }
         private void BuildHud()
         {
+            if(FindObjectOfType<EventSystem>()==null)new GameObject("EventSystem",typeof(EventSystem),typeof(StandaloneInputModule));
             var canvasGo=new GameObject("HUD",typeof(Canvas),typeof(CanvasScaler),typeof(GraphicRaycaster));
             var canvas=canvasGo.GetComponent<Canvas>();canvas.renderMode=RenderMode.ScreenSpaceOverlay;
             var scaler=canvasGo.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -156,6 +158,7 @@ namespace NooMiBetter
         }
         private void ApplySkin()
         {
+            if(gymnastMaterial!=null)Destroy(gymnastMaterial);
             gymnastMaterial=Mat(CosmeticShop.CurrentColor);
             if(generatedSkin!=null)gymnastMaterial.mainTexture=generatedSkin;
             gymnast.SetMaterial(gymnastMaterial);
