@@ -11,6 +11,9 @@ android {
         versionName '1.0.0'
     }
 }
+
+apply from: 'capacitor.build.gradle'
+
 dependencies {
     implementation project(':capacitor-android')
     implementation project(':capacitor-cordova-android-plugins')
