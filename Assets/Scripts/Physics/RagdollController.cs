@@ -172,6 +172,7 @@ namespace NooMiBetter
         {
             Release();
             Vector3 delta=origin-startTorsoPosition;
+            if(barAnchor)barAnchor.position=new Vector3(0,1.45f,0);
             for(int i=0;i<parts.Count;i++){
                 var rb=parts[i];rb.velocity=Vector3.zero;rb.angularVelocity=Vector3.zero;
                 rb.position=startPositions[i]+delta;rb.rotation=startRotations[i];
@@ -179,6 +180,23 @@ namespace NooMiBetter
             Physics.SyncTransforms();
             Grab();
         }
+        public void SetParallelBarsMode(bool enabled)
+        {
+            if(!enabled){ResetBody(new Vector3(0,.25f,0));return;}
+            Release();
+            Quaternion turn=Quaternion.Euler(0,90f,0);
+            Vector3 target=new Vector3(0,.25f,2.7f);
+            for(int i=0;i<parts.Count;i++){
+                Rigidbody rb=parts[i];
+                rb.velocity=Vector3.zero;rb.angularVelocity=Vector3.zero;
+                rb.position=target+turn*(startPositions[i]-startTorsoPosition);
+                rb.rotation=turn*startRotations[i];
+            }
+            if(barAnchor)barAnchor.position=new Vector3(0,1.45f,2.7f);
+            Physics.SyncTransforms();
+            Grab();
+        }
+
         public void ResetBodyFree(Vector3 origin)
         {
             Release();SetTucked(false);

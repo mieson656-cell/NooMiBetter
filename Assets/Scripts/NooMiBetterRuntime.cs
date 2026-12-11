@@ -25,6 +25,7 @@ namespace NooMiBetter
         GymnastCameraRig cameraRig;
         bool landingInProgress;
         bool trampolineMode;
+        bool parallelBarsMode;
         MapWorkshop workshop;
 
         private void Awake()
@@ -80,19 +81,19 @@ namespace NooMiBetter
         {
             foreach(float x in new[]{-1.6f,1.6f}){
                 var supportA=GameObject.CreatePrimitive(PrimitiveType.Cube);supportA.name="Parallel Bar Support";
-                supportA.transform.position=new Vector3(x,0f,2.1f);supportA.transform.localScale=new Vector3(.1f,1.9f,.1f);
+                supportA.transform.position=new Vector3(x,.7f,2.1f);supportA.transform.localScale=new Vector3(.1f,1.5f,.1f);
                 supportA.GetComponent<Renderer>().material=Mat(new Color(.3f,.38f,.5f));
                 var supportB=GameObject.CreatePrimitive(PrimitiveType.Cube);supportB.name="Parallel Bar Support";
-                supportB.transform.position=new Vector3(x,0f,3.3f);supportB.transform.localScale=new Vector3(.1f,1.9f,.1f);
+                supportB.transform.position=new Vector3(x,.7f,3.3f);supportB.transform.localScale=new Vector3(.1f,1.5f,.1f);
                 supportB.GetComponent<Renderer>().material=Mat(new Color(.3f,.38f,.5f));
             }
             foreach(float z in new[]{2.1f,3.3f}){
                 var rail=GameObject.CreatePrimitive(PrimitiveType.Cylinder);rail.name="Parallel Bar";
-                rail.transform.position=new Vector3(0,.95f,z);rail.transform.rotation=Quaternion.Euler(0,0,90);
+                rail.transform.position=new Vector3(0,1.45f,z);rail.transform.rotation=Quaternion.Euler(0,0,90);
                 rail.transform.localScale=new Vector3(.055f,1.65f,.055f);rail.GetComponent<Renderer>().material=Mat(new Color(.1f,.75f,.95f));
             }
             var pad=GameObject.CreatePrimitive(PrimitiveType.Cube);pad.name="Spring Trampoline";
-            pad.transform.position=new Vector3(0,-1.02f,-2.1f);pad.transform.localScale=new Vector3(2.2f,.22f,1.4f);
+            pad.transform.position=new Vector3(0,-1.12f,-2.1f);pad.transform.localScale=new Vector3(2.2f,.22f,1.4f);
             pad.GetComponent<Renderer>().material=Mat(new Color(.15f,.85f,.55f));
             var spring=pad.AddComponent<TrampolinePad>();spring.gymnast=gymnast;
         }
@@ -129,8 +130,9 @@ namespace NooMiBetter
             Button(canvas.transform,"ADD BLOCK",new Vector2(.2f,.65f),new Vector2(230,70),AddWorkshopBlock);
             Button(canvas.transform,"SAVE MAP",new Vector2(.5f,.65f),new Vector2(230,70),SaveWorkshop);
             Button(canvas.transform,"LOAD MAP",new Vector2(.8f,.65f),new Vector2(230,70),LoadWorkshop);
-            Button(canvas.transform,"HIGH BAR",new Vector2(.22f,.57f),new Vector2(260,72),SetHighBar);
-            Button(canvas.transform,"TRAMPOLINE",new Vector2(.78f,.57f),new Vector2(260,72),SetTrampoline);
+            Button(canvas.transform,"HIGH BAR",new Vector2(.18f,.57f),new Vector2(230,72),SetHighBar);
+            Button(canvas.transform,"PARALLEL BARS",new Vector2(.5f,.57f),new Vector2(270,72),SetParallelBars);
+            Button(canvas.transform,"TRAMPOLINE",new Vector2(.82f,.57f),new Vector2(230,72),SetTrampoline);
         }
         private Text Label(Transform parent,string value,int size,Vector2 anchor,Vector2 dimensions)
         {
@@ -180,8 +182,13 @@ namespace NooMiBetter
             gymnastMaterial.mainTexture=generatedSkin;gymnast.SetMaterial(gymnastMaterial);
             stateLabel.text="TEXTURE LAB — PATTERN APPLIED";
         }
-        private void SetHighBar(){trampolineMode=false;ResetPlayer();stateLabel.text="HIGH BAR MODE — GRAB AND BUILD MOMENTUM";}
-        private void SetTrampoline(){trampolineMode=true;ResetPlayer();stateLabel.text="TRAMPOLINE MODE — BOUNCE AND FLIP";}
+        private void SetHighBar(){trampolineMode=false;parallelBarsMode=false;ResetPlayer();stateLabel.text="HIGH BAR MODE — GRAB AND BUILD MOMENTUM";}
+        private void SetParallelBars(){
+            trampolineMode=false;parallelBarsMode=true;gymnast.SetParallelBarsMode(true);
+            airborne=false;flightTime=0;flightRotation=0;landingInProgress=false;landingDetector.Arm();
+            stateLabel.text="PARALLEL BARS — GRAB, SWING AND RELEASE";
+        }
+        private void SetTrampoline(){trampolineMode=true;parallelBarsMode=false;ResetPlayer();stateLabel.text="TRAMPOLINE MODE — BOUNCE AND FLIP";}
         private void ToggleWorkshop(){workshop.Toggle();stateLabel.text=workshop.Active?"WORKSHOP ACTIVE — ADD OBSTACLES":"TRAINING MODE";}
         private void AddWorkshopBlock(){workshop.AddObstacle();stateLabel.text="WORKSHOP BLOCKS: "+workshop.Count;}
         private void SaveWorkshop(){workshop.SaveMap();stateLabel.text="MAP SAVED";}
@@ -201,7 +208,7 @@ namespace NooMiBetter
         }
         private void ToggleGrab()
         {
-            if(trampolineMode){stateLabel.text="GRAB IS ONLY AVAILABLE IN HIGH BAR MODE";return;}
+            if(trampolineMode){stateLabel.text="GRAB IS ONLY AVAILABLE ON THE BARS";return;}
             if(gymnast.IsAttached){ReleaseBoth();}
             else{gymnast.Grab();landingDetector.Arm();stateLabel.text="GRABBED — PUMP TO BUILD SPEED";}
         }
@@ -230,8 +237,10 @@ namespace NooMiBetter
         private void ResetPlayer()
         {
             if(trampolineMode){
-                gymnast.ResetBodyFree(new Vector3(0,.25f,-2.1f));airborne=true;
+                gymnast.ResetBodyFree(new Vector3(0,.5f,-2.1f));airborne=true;
                 lastFlightAngle=gymnast.Torso.rotation.eulerAngles.z;
+            }else if(parallelBarsMode){
+                gymnast.SetParallelBarsMode(true);airborne=false;
             }else{
                 gymnast.ResetBody(new Vector3(0,.25f,0));airborne=false;
             }
