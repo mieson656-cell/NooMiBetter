@@ -16,7 +16,7 @@ workshop = read("Assets/Scripts/Workshop/MapWorkshop.cs")
 trampoline = read("Assets/Scripts/Gameplay/TrampolinePad.cs")
 hold = read("Assets/Scripts/Gameplay/HoldActionButton.cs")
 
-for method in ("SetHandAttached", "GrabLeft", "GrabRight", "ReleaseLeft", "ReleaseRight", "Pump(float direction)", "SetTucked", "ApplyTrick", "Bounce"):
+for method in ("SetHandAttached", "GrabLeft", "GrabRight", "ReleaseLeft", "ReleaseRight", "Pump(float direction)", "SetTucked", "ApplyTrick", "Bounce", "ResetBodyFree"):
     assert method in ragdoll, f"Missing ragdoll gameplay contract: {method}"
 
 for key in ("KeyCode.Space", "KeyCode.LeftShift", "KeyCode.Q", "KeyCode.E", "KeyCode.A", "KeyCode.D"):

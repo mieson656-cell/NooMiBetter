@@ -179,6 +179,16 @@ namespace NooMiBetter
             Physics.SyncTransforms();
             Grab();
         }
+        public void ResetBodyFree(Vector3 origin)
+        {
+            Release();SetTucked(false);
+            Vector3 delta=origin-startTorsoPosition;
+            for(int i=0;i<parts.Count;i++){
+                var rb=parts[i];rb.velocity=Vector3.zero;rb.angularVelocity=Vector3.zero;
+                rb.position=startPositions[i]+delta;rb.rotation=startRotations[i];
+            }
+            Physics.SyncTransforms();
+        }
         public float LowestY
         {
             get { float y=float.MaxValue;foreach(var rb in parts) y=Mathf.Min(y,rb.position.y);return y; }

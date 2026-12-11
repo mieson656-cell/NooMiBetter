@@ -24,6 +24,7 @@ namespace NooMiBetter
         LandingDetector landingDetector;
         GymnastCameraRig cameraRig;
         bool landingInProgress;
+        bool trampolineMode;
         MapWorkshop workshop;
 
         private void Awake()
@@ -128,6 +129,8 @@ namespace NooMiBetter
             Button(canvas.transform,"ADD BLOCK",new Vector2(.2f,.65f),new Vector2(230,70),AddWorkshopBlock);
             Button(canvas.transform,"SAVE MAP",new Vector2(.5f,.65f),new Vector2(230,70),SaveWorkshop);
             Button(canvas.transform,"LOAD MAP",new Vector2(.8f,.65f),new Vector2(230,70),LoadWorkshop);
+            Button(canvas.transform,"HIGH BAR",new Vector2(.22f,.57f),new Vector2(260,72),SetHighBar);
+            Button(canvas.transform,"TRAMPOLINE",new Vector2(.78f,.57f),new Vector2(260,72),SetTrampoline);
         }
         private Text Label(Transform parent,string value,int size,Vector2 anchor,Vector2 dimensions)
         {
@@ -177,6 +180,8 @@ namespace NooMiBetter
             gymnastMaterial.mainTexture=generatedSkin;gymnast.SetMaterial(gymnastMaterial);
             stateLabel.text="TEXTURE LAB — PATTERN APPLIED";
         }
+        private void SetHighBar(){trampolineMode=false;ResetPlayer();stateLabel.text="HIGH BAR MODE — GRAB AND BUILD MOMENTUM";}
+        private void SetTrampoline(){trampolineMode=true;ResetPlayer();stateLabel.text="TRAMPOLINE MODE — BOUNCE AND FLIP";}
         private void ToggleWorkshop(){workshop.Toggle();stateLabel.text=workshop.Active?"WORKSHOP ACTIVE — ADD OBSTACLES":"TRAINING MODE";}
         private void AddWorkshopBlock(){workshop.AddObstacle();stateLabel.text="WORKSHOP BLOCKS: "+workshop.Count;}
         private void SaveWorkshop(){workshop.SaveMap();stateLabel.text="MAP SAVED";}
@@ -196,6 +201,7 @@ namespace NooMiBetter
         }
         private void ToggleGrab()
         {
+            if(trampolineMode){stateLabel.text="GRAB IS ONLY AVAILABLE IN HIGH BAR MODE";return;}
             if(gymnast.IsAttached){ReleaseBoth();}
             else{gymnast.Grab();landingDetector.Arm();stateLabel.text="GRABBED — PUMP TO BUILD SPEED";}
         }
@@ -221,7 +227,17 @@ namespace NooMiBetter
         private void ToggleTuck(){gymnast.SetTucked(!gymnast.IsTucked);stateLabel.text=gymnast.IsTucked?"TUCK POSITION":"EXTENDED POSITION";}
         private void TuckHint(){stateLabel.text="HOLD TUCK TO PULL YOUR LEGS IN";}
         private void Flip(){gymnast.ApplyTrick(1f);stateLabel.text="FORWARD ROTATION";}
-        private void ResetPlayer(){gymnast.ResetBody(new Vector3(0,.25f,0));airborne=false;flightTime=0;flightRotation=0;landingInProgress=false;landingDetector.Arm();stateLabel.text="READY";}
+        private void ResetPlayer()
+        {
+            if(trampolineMode){
+                gymnast.ResetBodyFree(new Vector3(0,.25f,-2.1f));airborne=true;
+                lastFlightAngle=gymnast.Torso.rotation.eulerAngles.z;
+            }else{
+                gymnast.ResetBody(new Vector3(0,.25f,0));airborne=false;
+            }
+            flightTime=0;flightRotation=0;landingInProgress=false;landingDetector.Arm();
+            stateLabel.text=trampolineMode?"TRAMPOLINE READY":"READY";
+        }
         private void TogglePerformance()
         {
             bool low=PlayerPrefs.GetInt("nmb_low_power",0)==0;PerformanceSettings.ApplyLowPower(low);
