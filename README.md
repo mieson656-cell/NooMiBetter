@@ -1,6 +1,6 @@
 # NooMiBetter
 
-An independent Unity 3D ragdoll-gymnastics prototype for Android. It uses original code and generated placeholder visuals; it does not contain or patch the original game's source or assets.
+An independent Unity 3D ragdoll-gymnastics game prototype for Android. It uses original code and generated placeholder visuals; it does not contain or patch the original game's source or assets.
 
 ## Target platform
 
@@ -9,18 +9,18 @@ An independent Unity 3D ragdoll-gymnastics prototype for Android. It uses origin
 - ARM64 / IL2CPP
 - Application ID: `com.noomibetter.game`
 
-## Current prototype systems
+## Current gameplay systems
 
-- Articulated physics gymnast with torso, head, arms, hands and legs.
-- Independent left/right grip and release on the high-bar anchor.
-- Swing pump, tuck, flip impulses and touch/keyboard controls.
-- Follow camera, landing detection, trick scoring and local coin rewards.
-- High-bar and parallel-bar training props plus a trampoline bounce prototype.
-- Quick Map Workshop: add up to 300 procedural obstacles and save/load a local map.
-- Cosmetic colour shop, generated texture pattern, local achievements and replay prototype.
+- Articulated 14-body gymnast: torso, head, upper arms, forearms, hands, thighs, shins and feet.
+- Independent left/right grip and release on the high bar and playable parallel-bars mode.
+- Swing pumping, tuck, flip impulses, touch hold controls and desktop keyboard controls.
+- Follow camera, landing detection, trick scoring, local coins and cosmetic unlocks.
+- Trampoline bounce prototype and training course props.
+- Full-body replay capture and playback prototype.
+- Quick Map Workshop: place, select, drag, rotate, resize, delete, save and reload up to 300 obstacles.
 - Optional relay-based multiplayer room prototype.
 
-See [Documentation/FEATURES.md](Documentation/FEATURES.md) for what is implemented and what remains incomplete.
+See [Documentation/FEATURES.md](Documentation/FEATURES.md) for implemented systems and known limitations.
 
 ## Build
 
@@ -30,7 +30,7 @@ The canonical GitHub Actions workflow is [Unity Android APK](.github/workflows/u
 
 ## Verification status
 
-GitHub Actions performs source-level validation and gameplay contract checks. These are not a substitute for Unity C# compilation, play-mode physics testing or testing on a physical Android device. No installable APK is currently verified.
+GitHub Actions performs source-level validation, C# syntax parsing and gameplay contract checks. These are not a substitute for Unity C# compilation, play-mode physics testing or testing on a physical Android device. No installable APK is currently verified.
 
 ## Multiplayer relay
 

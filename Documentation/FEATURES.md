@@ -1,16 +1,16 @@
 # Feature map
 
 ## Playable training prototype
-- 3D physics ragdoll with connected torso, head, arms, forearms, hands, thighs and shins.
+- 3D physics ragdoll with 14 rigid bodies: torso, head, upper arms, forearms, hands, thighs, shins and feet.
 - Independent left/right hand grip and release, plus two-hand grab/release.
-- Swing pumping, tuck input and forward/backward rotation impulses.
-- High bar, parallel-bar props, landing mat and a trampoline bounce prototype.
-- Follow camera, landing detection, three landing grades and local coin rewards.
-- Touch HUD controls and keyboard controls for desktop testing.
+- Playable high-bar and parallel-bars modes with separate hand-anchor positions.
+- Swing pumping, tuck input, forward/backward rotation impulses and touch/keyboard controls.
+- Landing mat, trampoline bounce prototype, follow camera and landing grades.
+- Local score, coin rewards and cosmetic unlocks.
 
 ## Creation and progression
 - Quick Map Workshop: place up to 300 obstacles by tapping the floor, select and drag them, rotate, resize, delete, save and reload the local map.
-- Replay capture/playback prototype.
+- Full-body replay capture/playback prototype.
 - Cosmetic colour shop, generated texture pattern and local wallet.
 - Local achievement flags for landing milestones.
 
@@ -21,7 +21,6 @@
 ## Not release-ready yet
 - No signed or installable APK has been produced.
 - Unity physics, controls, UI scaling and performance have not yet been play-tested on Android.
-- Map editor is a quick-build prototype, not a full drag/rotate/resize editor.
-- Parallel bars are currently visual course props; the main grab system is connected to the high-bar anchor.
-- Replay now records and plays back all ragdoll body transforms; a persistent replay library remains future work.
-- Audio, campaign, tutorial, settings screens and full progression still need implementation.
+- The map editor is an early flat-course block editor; terrain editing, advanced object types, map thumbnails and map sharing remain future work.
+- Replay playback covers all ragdoll body transforms, but a persistent replay library and timeline controls remain future work.
+- Audio, campaign, tutorial, settings screens, advanced progression and polished art remain to be implemented.
