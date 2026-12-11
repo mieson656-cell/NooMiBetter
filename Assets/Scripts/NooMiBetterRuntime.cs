@@ -193,7 +193,7 @@ namespace NooMiBetter
         {
             if(achievementsText==null)return;
             int landings=PlayerPrefs.GetInt("nmb_landings",0);
-            achievementsText.text=
+            achievementsText.text="LANDINGS: "+landings+"   PERFECT: "+PlayerPrefs.GetInt("nmb_perfect_landings",0)+"\n\n"+
                 BadgeLine("FIRST LANDING","first_landing")+
                 BadgeLine("10 LANDINGS","ten_landings")+
                 BadgeLine("50 LANDINGS","fifty_landings")+
