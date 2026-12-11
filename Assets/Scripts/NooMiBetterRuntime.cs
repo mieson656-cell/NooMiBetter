@@ -126,7 +126,6 @@ namespace NooMiBetter
         }
         private void ApplySkin()
         {
-            if(generatedSkin!=null)Destroy(generatedSkin);
             gymnastMaterial=Mat(CosmeticShop.CurrentColor);
             if(generatedSkin!=null)gymnastMaterial.mainTexture=generatedSkin;
             gymnast.SetMaterial(gymnastMaterial);
