@@ -110,7 +110,7 @@ namespace NooMiBetter
             Button(canvas.transform,"RESET",new Vector2(.83f,.14f),new Vector2(220,105),ResetPlayer);
             var pumpButton=Button(canvas.transform,"PUMP",new Vector2(.18f,.25f),new Vector2(210,82),Pump);
             var pumpHold=pumpButton.gameObject.AddComponent<HoldActionButton>();pumpHold.gymnast=gymnast;pumpHold.action=HoldActionButton.HoldAction.Pump;
-            var tuckButton=Button(canvas.transform,"TUCK",new Vector2(.5f,.25f),new Vector2(210,82),ToggleTuck);
+            var tuckButton=Button(canvas.transform,"TUCK",new Vector2(.5f,.25f),new Vector2(210,82),TuckHint);
             var tuckHold=tuckButton.gameObject.AddComponent<HoldActionButton>();tuckHold.gymnast=gymnast;tuckHold.action=HoldActionButton.HoldAction.Tuck;
             Button(canvas.transform,"RELEASE L",new Vector2(.18f,.34f),new Vector2(210,78),ReleaseLeft);
             Button(canvas.transform,"RELEASE R",new Vector2(.82f,.34f),new Vector2(210,78),ReleaseRight);
@@ -219,6 +219,7 @@ namespace NooMiBetter
         }
         private void Pump(){gymnast.Pump(1f);stateLabel.text="PUMP — BUILDING MOMENTUM";}
         private void ToggleTuck(){gymnast.SetTucked(!gymnast.IsTucked);stateLabel.text=gymnast.IsTucked?"TUCK POSITION":"EXTENDED POSITION";}
+        private void TuckHint(){stateLabel.text="HOLD TUCK TO PULL YOUR LEGS IN";}
         private void Flip(){gymnast.ApplyTrick(1f);stateLabel.text="FORWARD ROTATION";}
         private void ResetPlayer(){gymnast.ResetBody(new Vector3(0,.25f,0));airborne=false;flightTime=0;flightRotation=0;landingInProgress=false;landingDetector.Arm();stateLabel.text="READY";}
         private void TogglePerformance()

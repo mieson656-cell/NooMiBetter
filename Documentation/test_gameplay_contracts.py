@@ -33,5 +33,6 @@ assert "items.Count>=300" in workshop
 assert "OnCollisionEnter" in trampoline and "gymnast.Bounce" in trampoline
 assert "IPointerDownHandler" in hold and "IPointerUpHandler" in hold
 assert "gymnast.Pump(direction)" in hold
+assert "StopHold" in hold and "SetTucked(false)" in hold
 
 print("PASS: ragdoll grips, swing input, touch controls, scoring, landing, workshop and trampoline contracts")
