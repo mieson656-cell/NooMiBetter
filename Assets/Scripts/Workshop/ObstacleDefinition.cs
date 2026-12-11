@@ -9,5 +9,6 @@ namespace NooMiBetter
         public Vector3 position;
         public Vector3 scale = Vector3.one;
         public Color color = Color.cyan;
+        public float rotation;
     }
 }

@@ -22,14 +22,17 @@ for method in ("SetHandAttached", "GrabLeft", "GrabRight", "ReleaseLeft", "Relea
 for key in ("KeyCode.Space", "KeyCode.LeftShift", "KeyCode.Q", "KeyCode.E", "KeyCode.A", "KeyCode.D"):
     assert key in swing, f"Missing keyboard binding: {key}"
 
-for control in ('"PUMP"', '"TUCK"', '"RELEASE L"', '"RELEASE R"', '"WORKSHOP"', '"SAVE MAP"', '"LOAD MAP"', '"HIGH BAR"', '"TRAMPOLINE"', '"PARALLEL BARS"'):
+for control in ('"PUMP"', '"TUCK"', '"RELEASE L"', '"RELEASE R"', '"WORKSHOP"', '"SAVE MAP"', '"LOAD MAP"', '"HIGH BAR"', '"TRAMPOLINE"', '"PARALLEL BARS"', '"ROTATE BLOCK"', '"DELETE BLOCK"'):
     assert control in runtime, f"Missing UI control: {control}"
 
 for grade in ("Rough", "Clean", "Perfect"):
     assert grade in scorer, f"Missing landing grade: {grade}"
 assert "CheckLanding" in landing and "HasLanded" in landing
 assert "WorkshopSave.Save" in workshop and "WorkshopSave.Load" in workshop
-assert "items.Count>=300" in workshop
+assert "items.Count >= 300" in workshop
+assert "AddObstacleAt" in workshop and "MoveSelected" in workshop
+assert "RotateSelected" in workshop and "DeleteSelected" in workshop
+assert "Physics.Raycast" in workshop
 assert "OnCollisionEnter" in trampoline and "gymnast.Bounce" in trampoline
 assert "IPointerDownHandler" in hold and "IPointerUpHandler" in hold
 assert "gymnast.Pump(direction)" in hold

@@ -49,7 +49,7 @@ assert "SetHandAttached" in ragdoll and "GrabLeft" in ragdoll and "GrabRight" in
 assert "Pump(float direction)" in ragdoll and "SetTucked" in ragdoll and "Bounce(float impulse)" in ragdoll
 hold = (root / "Assets/Scripts/Gameplay/HoldActionButton.cs").read_text(encoding="utf-8")
 assert "IPointerDownHandler" in hold and "IPointerUpHandler" in hold
-runtime_controls = ["PUMP", "TUCK", "RELEASE L", "RELEASE R", "WORKSHOP", "SAVE MAP", "LOAD MAP", "PARALLEL BARS"]
+runtime_controls = ["PUMP", "TUCK", "RELEASE L", "RELEASE R", "WORKSHOP", "SAVE MAP", "LOAD MAP", "PARALLEL BARS", "ROTATE BLOCK", "DELETE BLOCK"]
 for control in runtime_controls:
     assert control in runtime, "Missing runtime control: " + control
 assert "com.noomibetter.game" in setup
