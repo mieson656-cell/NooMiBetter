@@ -18,7 +18,13 @@ namespace NooMiBetter
             PlayerPrefs.SetInt("nmb_landings",total);
             if(total>=1)Unlock("first_landing");
             if(total>=10)Unlock("ten_landings");
+            if(total>=50)Unlock("fifty_landings");
             if(perfect)Unlock("perfect_landing");
+            if(perfect){
+                int perfectCount=PlayerPrefs.GetInt("nmb_perfect_landings",0)+1;
+                PlayerPrefs.SetInt("nmb_perfect_landings",perfectCount);
+                if(perfectCount>=5)Unlock("five_perfects");
+            }
             PlayerPrefs.Save();return total;
         }
     }

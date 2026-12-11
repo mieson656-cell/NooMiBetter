@@ -13,7 +13,7 @@
 - Full-body replay capture/playback prototype, capped at 90 seconds to bound memory use.
 - In-game quick guide explaining controls, modes, workshop and replay.
 - Cosmetic colour shop, generated texture pattern and local wallet.
-- Local achievement flags for landing milestones.
+- Persistent badge progression: first landing, 10/50 landings, first perfect landing and five perfect landings, with an in-game badge panel.
 
 ## Online prototype
 - Relay-backed rooms and remote player pose display are present.

@@ -27,7 +27,8 @@ namespace NooMiBetter
         bool trampolineMode;
         bool parallelBarsMode;
         MapWorkshop workshop;
-        GameObject helpPanel;
+        GameObject helpPanel,achievementsPanel;
+        Text achievementsText;
 
         private void Awake()
         {
@@ -145,7 +146,9 @@ namespace NooMiBetter
             Button(canvas.transform,"PARALLEL BARS",new Vector2(.5f,.57f),new Vector2(270,72),SetParallelBars);
             Button(canvas.transform,"TRAMPOLINE",new Vector2(.82f,.57f),new Vector2(230,72),SetTrampoline);
             Button(canvas.transform,"HELP",new Vector2(.93f,.90f),new Vector2(150,62),ToggleHelp);
+            Button(canvas.transform,"BADGES",new Vector2(.08f,.90f),new Vector2(170,62),ToggleAchievements);
             BuildHelpPanel(canvas.transform);
+            BuildAchievementsPanel(canvas.transform);
         }
         private void BuildHelpPanel(Transform canvas)
         {
@@ -172,6 +175,40 @@ namespace NooMiBetter
         private void ToggleHelp()
         {
             if(helpPanel!=null)helpPanel.SetActive(!helpPanel.activeSelf);
+        }
+        private void BuildAchievementsPanel(Transform canvas)
+        {
+            achievementsPanel=new GameObject("Achievements Panel",typeof(RectTransform),typeof(Image));
+            achievementsPanel.transform.SetParent(canvas,false);
+            var rect=achievementsPanel.GetComponent<RectTransform>();
+            rect.anchorMin=rect.anchorMax=new Vector2(.5f,.5f);rect.sizeDelta=new Vector2(820,760);
+            achievementsPanel.GetComponent<Image>().color=new Color(.025f,.045f,.085f,.98f);
+            Label(achievementsPanel.transform,"TRAINING BADGES",34,new Vector2(.5f,.88f),new Vector2(740,80));
+            achievementsText=Label(achievementsPanel.transform,"",25,new Vector2(.5f,.52f),new Vector2(740,420));
+            Button(achievementsPanel.transform,"CLOSE",new Vector2(.5f,.12f),new Vector2(280,78),ToggleAchievements);
+            achievementsPanel.SetActive(false);
+            RefreshAchievements();
+        }
+        private void RefreshAchievements()
+        {
+            if(achievementsText==null)return;
+            int landings=PlayerPrefs.GetInt("nmb_landings",0);
+            achievementsText.text=
+                BadgeLine("FIRST LANDING","first_landing")+
+                BadgeLine("10 LANDINGS","ten_landings")+
+                BadgeLine("50 LANDINGS","fifty_landings")+
+                BadgeLine("PERFECT LANDING","perfect_landing")+
+                BadgeLine("5 PERFECT LANDINGS","five_perfects");
+        }
+        private string BadgeLine(string title,string id)
+        {
+            return (AchievementTracker.IsUnlocked(id)?"[UNLOCKED] ":"[LOCKED] ")+title+"\n";
+        }
+        private void ToggleAchievements()
+        {
+            if(achievementsPanel==null)return;
+            RefreshAchievements();
+            achievementsPanel.SetActive(!achievementsPanel.activeSelf);
         }
         private Text Label(Transform parent,string value,int size,Vector2 anchor,Vector2 dimensions)
         {
@@ -342,13 +379,15 @@ namespace NooMiBetter
                     int points=TrickScorer.Calculate(flightTime,flightRotation,gymnast.LowestPartVerticalSpeed,out grade);
                     int reward=grade==LandingGrade.Perfect?20:grade==LandingGrade.Clean?10:2;
                     coins+=reward;score+=points;
+                    bool hadPerfectBadge=AchievementTracker.IsUnlocked("perfect_landing");
                     int landings=AchievementTracker.CountLanding(grade==LandingGrade.Perfect);
+                    RefreshAchievements();
                     if(score>bestScore){bestScore=score;PlayerPrefs.SetInt("nmb_best_score",bestScore);PlayerPrefs.Save();}
                     LocalProfile.AddCoins(reward);
                     walletLabel.text="COINS  "+coins;scoreLabel.text="SCORE  "+score+"  /  BEST  "+bestScore;
                     var stats=GameObject.Find("Stats Label");
                     if(stats!=null){var statsText=stats.GetComponent<Text>();if(statsText)statsText.text="BEST  "+bestScore+"  /  LANDINGS  "+landings;}
-                    stateLabel.text=grade.ToString().ToUpperInvariant()+" LANDING  +"+points+" PTS";
+                    stateLabel.text=(!hadPerfectBadge&&AchievementTracker.IsUnlocked("perfect_landing"))?"BADGE UNLOCKED: PERFECT LANDING":grade.ToString().ToUpperInvariant()+" LANDING  +"+points+" PTS";
                     landingInProgress=true;StartCoroutine(ResetAfterLanding());
                 }
             }

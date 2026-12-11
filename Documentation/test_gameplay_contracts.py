@@ -26,6 +26,8 @@ for key in ("KeyCode.Space", "KeyCode.LeftShift", "KeyCode.Q", "KeyCode.E", "Key
     assert key in swing, f"Missing keyboard binding: {key}"
 assert "OnReleased" in swing and "wasAttached&&!attached" in swing
 assert "BuildHelpPanel" in runtime and "ToggleHelp" in runtime
+assert "BuildAchievementsPanel" in runtime and "RefreshAchievements" in runtime
+assert "fifty_landings" in runtime and "five_perfects" in runtime
 assert "own rail" in runtime and "five slots" in runtime
 assert "keyboardTuck" in swing and "tuckPressed&&!keyboardTuck" in swing
 
@@ -67,5 +69,7 @@ assert "EnsureIcon()" in setup_script and "DrawLine" in setup_script
 assert "swingMotor.OnReleased+=HandleSwingReleased" in runtime
 assert "private void HandleSwingReleased()" in runtime
 assert "nmb_best_score" in runtime and "Stats Label" in runtime
+assert "fifty_landings" in read("Assets/Scripts/Systems/AchievementTracker.cs")
+assert "five_perfects" in read("Assets/Scripts/Systems/AchievementTracker.cs")
 
 print("PASS: ragdoll grips, swing input, touch controls, scoring, landing, workshop and trampoline contracts")
