@@ -16,6 +16,8 @@ workshop = read("Assets/Scripts/Workshop/MapWorkshop.cs")
 trampoline = read("Assets/Scripts/Gameplay/TrampolinePad.cs")
 hold = read("Assets/Scripts/Gameplay/HoldActionButton.cs")
 replay = read("Assets/Scripts/Systems/ReplayRecorder.cs")
+build_script = read("Assets/Editor/NooMiBuild.cs")
+setup_script = read("Assets/Editor/NooMiBetterProjectSetup.cs")
 
 for method in ("SetHandAttached", "GrabLeft", "GrabRight", "ReleaseLeft", "ReleaseRight", "Pump(float direction)", "SetTucked", "ApplyTrick", "Bounce", "ResetBodyFree", "SetParallelBarsMode"):
     assert method in ragdoll, f"Missing ragdoll gameplay contract: {method}"
@@ -51,6 +53,8 @@ assert "new Vector3(-.5f,1.20f,0)" in ragdoll
 assert "BeginPlayback" in replay and "EndPlayback" in replay
 assert "frame.positions" in replay and "frame.rotations" in replay
 assert "replay.targets=gymnast.GetBodies()" in runtime
+assert "Switch the active Build Target to Android" in build_script
+assert "EnsureIcon()" in setup_script and "DrawLine" in setup_script
 assert "swingMotor.OnReleased+=HandleSwingReleased" in runtime
 assert "private void HandleSwingReleased()" in runtime
 

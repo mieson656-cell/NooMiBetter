@@ -57,6 +57,8 @@ runtime_controls = ["PUMP", "TUCK", "RELEASE L", "RELEASE R", "WORKSHOP", "SAVE 
 for control in runtime_controls:
     assert control in runtime, "Missing runtime control: " + control
 assert "com.noomibetter.game" in setup
+build_script = (root / "Assets/Editor/NooMiBuild.cs").read_text(encoding="utf-8")
+assert "BuildPipeline.IsBuildTargetSupported" in build_script and "activeBuildTarget" in build_script
 
 def strip_comments_and_strings(source):
     out = []

@@ -16,8 +16,9 @@ When the secret is absent, the workflow deliberately skips Unity compilation and
 
 1. Open the repository root in Unity 2022.3.62f1.
 2. Install Android Build Support, Android SDK & NDK Tools, and OpenJDK through Unity Hub.
-3. Allow the editor setup script to generate the runtime bootstrap scene and Android build settings.
-4. Choose **NooMiBetter → Build Android APK**.
-5. Find the output at `Build/NooMiBetter.apk`.
+3. In **File → Build Settings**, select **Android** and click **Switch Platform**.
+4. Allow the editor setup script to generate the runtime bootstrap scene, Android build settings and app icon.
+5. Choose **NooMiBetter → Build Android APK**.
+6. Find the output at `Build/NooMiBetter.apk`.
 
 A successful source-validation workflow does not prove that the Unity project compiles or that the APK runs correctly. Test the build on a physical Android device before distributing it.
