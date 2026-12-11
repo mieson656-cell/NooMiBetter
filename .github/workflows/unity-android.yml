@@ -1,0 +1,69 @@
+name: Unity Android APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "web-android/**"
+      - "Documentation/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: unity-android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build Unity Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Verify Unity license secret is configured
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        run: |
+          if [ -z "$UNITY_LICENSE" ]; then
+            echo "::error::Repository secret UNITY_LICENSE is missing or empty. Add the Unity license file contents as UNITY_LICENSE."
+            exit 1
+          fi
+
+      - name: Build with Unity
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: .
+          unityVersion: 2022.3.62f1
+          targetPlatform: Android
+          buildMethod: NooMiBetter.Editor.NooMiBuild.BuildAndroid
+          androidAppBundle: false
+          allowDirtyBuild: true
+
+      - name: Verify APK exists
+        run: |
+          test -s Build/NooMiBetter.apk
+          ls -lh Build/NooMiBetter.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NooMiBetter-Unity-Android
+          path: Build/NooMiBetter.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: unity-android-build-${{ github.run_number }}
+          name: NooMiBetter Unity Android build ${{ github.run_number }}
+          body: |
+            Unity 3D Android debug build of NooMiBetter.
+            Install the APK on Android 10 or newer.
+          files: Build/NooMiBetter.apk
+          fail_on_unmatched_files: true
