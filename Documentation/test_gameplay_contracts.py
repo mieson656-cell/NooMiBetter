@@ -53,6 +53,9 @@ assert "StopHold" in hold and "SetTucked(false)" in hold
 assert "GetBodies()" in ragdoll
 assert '"Left Foot"' in ragdoll and '"Right Foot"' in ragdoll
 assert "new Vector3(-.5f,1.20f,0)" in ragdoll
+assert "leftBarAnchor" in ragdoll and "rightBarAnchor" in ragdoll
+assert "Left Bar Anchor" in ragdoll and "Right Bar Anchor" in ragdoll
+assert "anchorBody = index == 0 ? leftBarAnchor : rightBarAnchor" in ragdoll
 assert "BeginPlayback" in replay and "EndPlayback" in replay
 assert "frame.positions" in replay and "frame.rotations" in replay
 assert "replay.targets=gymnast.GetBodies()" in runtime

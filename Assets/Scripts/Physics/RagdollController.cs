@@ -12,7 +12,8 @@ namespace NooMiBetter
         public bool IsLeftAttached { get; private set; } = true;
         public bool IsRightAttached { get; private set; } = true;
         public bool IsTucked { get; private set; }
-        private Rigidbody barAnchor;
+        private Rigidbody leftBarAnchor;
+        private Rigidbody rightBarAnchor;
         private readonly List<Rigidbody> parts = new List<Rigidbody>();
         private readonly List<ConfigurableJoint> handJoints = new List<ConfigurableJoint>();
         private Vector3[] startPositions;
@@ -22,11 +23,8 @@ namespace NooMiBetter
         public void Build(Vector3 origin, Transform parent, Material material)
         {
             if (Torso != null) return;
-            var anchorObject = new GameObject("Bar Anchor Body");
-            anchorObject.transform.position = new Vector3(0, 1.45f, 0);
-            anchorObject.transform.SetParent(parent, true);
-            barAnchor = anchorObject.AddComponent<Rigidbody>();
-            barAnchor.isKinematic = true;
+            leftBarAnchor = CreateBarAnchor("Left Bar Anchor", new Vector3(-.5f, 1.45f, 0), parent);
+            rightBarAnchor = CreateBarAnchor("Right Bar Anchor", new Vector3(.5f, 1.45f, 0), parent);
             Torso = Part("Torso", PrimitiveType.Capsule, origin, new Vector3(.34f,.52f,.24f), 2.2f, material);
             var head = Part("Head", PrimitiveType.Sphere, origin + Vector3.up*.72f, new Vector3(.25f,.25f,.25f), .45f, material);
             Link(Torso, head, origin + Vector3.up*.48f, new Vector3(25,25,25));
@@ -89,11 +87,22 @@ namespace NooMiBetter
         {
             Attach(LeftHand);Attach(RightHand);IsAttached=true;
         }
+        private Rigidbody CreateBarAnchor(string anchorName, Vector3 position, Transform parent)
+        {
+            var anchorObject = new GameObject(anchorName);
+            anchorObject.transform.position = position;
+            anchorObject.transform.SetParent(parent, true);
+            var anchor = anchorObject.AddComponent<Rigidbody>();
+            anchor.isKinematic = true;
+            return anchor;
+        }
         private void Attach(Rigidbody hand)
         {
-            var joint=hand.gameObject.AddComponent<ConfigurableJoint>();joint.connectedBody=barAnchor;
+            bool isLeft = hand == LeftHand;
+            Rigidbody anchorBody = isLeft ? leftBarAnchor : rightBarAnchor;
+            var joint=hand.gameObject.AddComponent<ConfigurableJoint>();joint.connectedBody=anchorBody;
             joint.autoConfigureConnectedAnchor=false;joint.anchor=Vector3.zero;
-            joint.connectedAnchor=hand.transform.position-barAnchor.position;
+            joint.connectedAnchor=hand.transform.position-anchorBody.position;
             joint.xMotion=joint.yMotion=joint.zMotion=ConfigurableJointMotion.Limited;
             joint.linearLimit=new SoftJointLimit{limit=.12f};
             joint.angularXMotion=joint.angularYMotion=joint.angularZMotion=ConfigurableJointMotion.Free;
@@ -122,9 +131,10 @@ namespace NooMiBetter
         {
             if(index<0||index>=handJoints.Count)return;
             var joint=handJoints[index];if(!joint)return;
+            Rigidbody anchorBody = index == 0 ? leftBarAnchor : rightBarAnchor;
             if(attached){
-                joint.connectedBody=barAnchor;joint.anchor=Vector3.zero;
-                joint.connectedAnchor=joint.transform.position-barAnchor.position;
+                joint.connectedBody=anchorBody;joint.anchor=Vector3.zero;
+                joint.connectedAnchor=joint.transform.position-anchorBody.position;
                 joint.xMotion=joint.yMotion=joint.zMotion=ConfigurableJointMotion.Limited;
                 joint.linearLimit=new SoftJointLimit{limit=.12f};
             }else{
@@ -176,7 +186,8 @@ namespace NooMiBetter
         {
             Release();
             Vector3 delta=origin-startTorsoPosition;
-            if(barAnchor)barAnchor.position=new Vector3(0,1.45f,0);
+            if(leftBarAnchor)leftBarAnchor.position=new Vector3(-.5f,1.45f,0);
+            if(rightBarAnchor)rightBarAnchor.position=new Vector3(.5f,1.45f,0);
             for(int i=0;i<parts.Count;i++){
                 var rb=parts[i];rb.velocity=Vector3.zero;rb.angularVelocity=Vector3.zero;
                 rb.position=startPositions[i]+delta;rb.rotation=startRotations[i];
@@ -196,7 +207,8 @@ namespace NooMiBetter
                 rb.position=target+turn*(startPositions[i]-startTorsoPosition);
                 rb.rotation=turn*startRotations[i];
             }
-            if(barAnchor)barAnchor.position=new Vector3(0,1.45f,2.7f);
+            if(leftBarAnchor)leftBarAnchor.position=new Vector3(0,1.45f,3.3f);
+            if(rightBarAnchor)rightBarAnchor.position=new Vector3(0,1.45f,2.1f);
             Physics.SyncTransforms();
             Grab();
         }

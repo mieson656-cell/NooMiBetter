@@ -48,6 +48,7 @@ ragdoll = (root / "Assets/Scripts/Physics/RagdollController.cs").read_text(encod
 assert "SetHandAttached" in ragdoll and "GrabLeft" in ragdoll and "GrabRight" in ragdoll
 assert "Pump(float direction)" in ragdoll and "SetTucked" in ragdoll and "Bounce(float impulse)" in ragdoll
 assert "GetBodies()" in ragdoll
+assert "leftBarAnchor" in ragdoll and "rightBarAnchor" in ragdoll
 assert '"Left Foot"' in ragdoll and '"Right Foot"' in ragdoll
 swing = (root / "Assets/Scripts/Gameplay/SwingMotor.cs").read_text(encoding="utf-8")
 assert "OnReleased" in swing and "keyboardTuck" in swing
