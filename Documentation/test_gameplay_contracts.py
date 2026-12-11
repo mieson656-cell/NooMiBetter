@@ -25,6 +25,8 @@ for method in ("SetHandAttached", "GrabLeft", "GrabRight", "ReleaseLeft", "Relea
 for key in ("KeyCode.Space", "KeyCode.LeftShift", "KeyCode.Q", "KeyCode.E", "KeyCode.A", "KeyCode.D"):
     assert key in swing, f"Missing keyboard binding: {key}"
 assert "OnReleased" in swing and "wasAttached&&!attached" in swing
+assert "BuildHelpPanel" in runtime and "ToggleHelp" in runtime
+assert "own rail" in runtime and "five slots" in runtime
 assert "keyboardTuck" in swing and "tuckPressed&&!keyboardTuck" in swing
 
 for control in ('"PUMP"', '"TUCK"', '"RELEASE L"', '"RELEASE R"', '"WORKSHOP"', '"SAVE MAP"', '"LOAD MAP"', '"HIGH BAR"', '"TRAMPOLINE"', '"PARALLEL BARS"', '"ROTATE BLOCK"', '"DELETE BLOCK"'):
@@ -58,6 +60,7 @@ assert "Left Bar Anchor" in ragdoll and "Right Bar Anchor" in ragdoll
 assert "anchorBody = index == 0 ? leftBarAnchor : rightBarAnchor" in ragdoll
 assert "BeginPlayback" in replay and "EndPlayback" in replay
 assert "frame.positions" in replay and "frame.rotations" in replay
+assert "maxDurationSeconds" in replay and "frames.Count>=" in replay
 assert "replay.targets=gymnast.GetBodies()" in runtime
 assert "Switch the active Build Target to Android" in build_script
 assert "EnsureIcon()" in setup_script and "DrawLine" in setup_script

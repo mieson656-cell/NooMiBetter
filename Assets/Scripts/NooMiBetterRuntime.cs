@@ -27,6 +27,7 @@ namespace NooMiBetter
         bool trampolineMode;
         bool parallelBarsMode;
         MapWorkshop workshop;
+        GameObject helpPanel;
 
         private void Awake()
         {
@@ -143,6 +144,34 @@ namespace NooMiBetter
             Button(canvas.transform,"HIGH BAR",new Vector2(.18f,.57f),new Vector2(230,72),SetHighBar);
             Button(canvas.transform,"PARALLEL BARS",new Vector2(.5f,.57f),new Vector2(270,72),SetParallelBars);
             Button(canvas.transform,"TRAMPOLINE",new Vector2(.82f,.57f),new Vector2(230,72),SetTrampoline);
+            Button(canvas.transform,"HELP",new Vector2(.93f,.90f),new Vector2(150,62),ToggleHelp);
+            BuildHelpPanel(canvas.transform);
+        }
+        private void BuildHelpPanel(Transform canvas)
+        {
+            helpPanel=new GameObject("Help Panel",typeof(RectTransform),typeof(Image));
+            helpPanel.transform.SetParent(canvas,false);
+            var rect=helpPanel.GetComponent<RectTransform>();
+            rect.anchorMin=rect.anchorMax=new Vector2(.5f,.5f);rect.sizeDelta=new Vector2(900,1080);
+            helpPanel.GetComponent<Image>().color=new Color(.025f,.045f,.085f,.98f);
+            Label(helpPanel.transform,"NOOMIBETTER — QUICK GUIDE",34,new Vector2(.5f,.91f),new Vector2(820,90));
+            Label(helpPanel.transform,
+                "HIGH BAR: GRAB / RELEASE, then hold PUMP to build swing.\n"+
+                "PARALLEL BARS: switch mode; each hand grips its own rail.\n"+
+                "TRAMPOLINE: bounce, tuck and flip before landing.\n\n"+
+                "TOUCH: hold PUMP or TUCK. RELEASE L / R controls each hand.\n"+
+                "FLIP adds rotation. RESET returns to the selected mode.\n\n"+
+                "WORKSHOP: enable it, tap the floor to add blocks, tap a block to select,\n"+
+                "drag to move; use ROTATE, SIZE and DELETE. Save into one of five slots.\n\n"+
+                "REPLAY: tap once to record, tap again to play the full-body run.\n"+
+                "LANDINGS award points and coins. Perfect landings earn the best reward.",
+                23,new Vector2(.5f,.53f),new Vector2(820,620));
+            Button(helpPanel.transform,"CLOSE",new Vector2(.5f,.10f),new Vector2(300,82),ToggleHelp);
+            helpPanel.SetActive(false);
+        }
+        private void ToggleHelp()
+        {
+            if(helpPanel!=null)helpPanel.SetActive(!helpPanel.activeSelf);
         }
         private Text Label(Transform parent,string value,int size,Vector2 anchor,Vector2 dimensions)
         {

@@ -10,6 +10,7 @@ namespace NooMiBetter {
   public Rigidbody target;
   public Rigidbody[] targets;
   public float sampleRate=20f;
+  public float maxDurationSeconds=90f;
   private readonly List<ReplayFrame> frames=new List<ReplayFrame>();
   private bool recording;
   private bool[] previousKinematic;
@@ -27,6 +28,7 @@ namespace NooMiBetter {
    var frame=new ReplayFrame{time=elapsed,positions=new Vector3[bodies.Length],rotations=new Quaternion[bodies.Length]};
    for(int i=0;i<bodies.Length;i++){if(!bodies[i])continue;frame.positions[i]=bodies[i].position;frame.rotations[i]=bodies[i].rotation;}
    frames.Add(frame);nextSample+=1f/Mathf.Clamp(sampleRate,1f,60f);
+   if(frames.Count>=Mathf.CeilToInt(Mathf.Clamp(maxDurationSeconds,5f,180f)*Mathf.Clamp(sampleRate,1f,60f))){recording=false;enabled=false;}
   }
   public void BeginPlayback(){
    End();Rigidbody[] bodies=Bodies;
