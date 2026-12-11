@@ -43,6 +43,8 @@ assert "IPointerDownHandler" in hold and "IPointerUpHandler" in hold
 assert "gymnast.Pump(direction)" in hold
 assert "StopHold" in hold and "SetTucked(false)" in hold
 assert "GetBodies()" in ragdoll
+assert '"Left Foot"' in ragdoll and '"Right Foot"' in ragdoll
+assert "new Vector3(-.5f,1.20f,0)" in ragdoll
 assert "BeginPlayback" in replay and "EndPlayback" in replay
 assert "frame.positions" in replay and "frame.rotations" in replay
 assert "replay.targets=gymnast.GetBodies()" in runtime

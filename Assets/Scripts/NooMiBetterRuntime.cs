@@ -69,6 +69,7 @@ namespace NooMiBetter
             var bar=GameObject.CreatePrimitive(PrimitiveType.Cylinder);bar.name="Training Bar";
             bar.transform.position=new Vector3(0,1.45f,0);bar.transform.rotation=Quaternion.Euler(0,0,90);
             bar.transform.localScale=new Vector3(.07f,2.3f,.07f);bar.GetComponent<Renderer>().material=Mat(new Color(.15f,.8f,1));
+            bar.GetComponent<Collider>().enabled=false;
             gymnastMaterial=Mat(new Color(.55f,.3f,1));
             gymnast=gameObject.AddComponent<RagdollController>();gymnast.Build(new Vector3(0,.25f,0),transform,gymnastMaterial);
             swingMotor=gameObject.AddComponent<SwingMotor>();swingMotor.gymnast=gymnast;
@@ -91,6 +92,7 @@ namespace NooMiBetter
                 var rail=GameObject.CreatePrimitive(PrimitiveType.Cylinder);rail.name="Parallel Bar";
                 rail.transform.position=new Vector3(0,1.45f,z);rail.transform.rotation=Quaternion.Euler(0,0,90);
                 rail.transform.localScale=new Vector3(.055f,1.65f,.055f);rail.GetComponent<Renderer>().material=Mat(new Color(.1f,.75f,.95f));
+                rail.GetComponent<Collider>().enabled=false;
             }
             var pad=GameObject.CreatePrimitive(PrimitiveType.Cube);pad.name="Spring Trampoline";
             pad.transform.position=new Vector3(0,-1.12f,-2.1f);pad.transform.localScale=new Vector3(2.2f,.22f,1.4f);
