@@ -120,6 +120,7 @@ namespace NooMiBetter
             var tuckHold=tuckButton.gameObject.AddComponent<HoldActionButton>();tuckHold.gymnast=gymnast;tuckHold.action=HoldActionButton.HoldAction.Tuck;
             Button(canvas.transform,"RELEASE L",new Vector2(.18f,.34f),new Vector2(210,78),ReleaseLeft);
             Button(canvas.transform,"RELEASE R",new Vector2(.82f,.34f),new Vector2(210,78),ReleaseRight);
+            Button(canvas.transform,"NEXT MAP SLOT",new Vector2(.5f,.34f),new Vector2(250,72),NextMapSlot);
             Button(canvas.transform,"LOW POWER",new Vector2(.5f,.075f),new Vector2(330,75),TogglePerformance);
             roomInput=Input(canvas.transform,"ROOM CODE",new Vector2(.5f,.045f),new Vector2(300,70));
             Button(canvas.transform,"CREATE ROOM",new Vector2(.22f,.045f),new Vector2(260,75),CreateRoom);
@@ -200,8 +201,9 @@ namespace NooMiBetter
         private void SetTrampoline(){trampolineMode=true;parallelBarsMode=false;ResetPlayer();stateLabel.text="TRAMPOLINE MODE — BOUNCE AND FLIP";}
         private void ToggleWorkshop(){workshop.Toggle();stateLabel.text=workshop.Active?"WORKSHOP ACTIVE — ADD OBSTACLES":"TRAINING MODE";}
         private void AddWorkshopBlock(){workshop.AddObstacle();stateLabel.text="WORKSHOP BLOCKS: "+workshop.Count;}
-        private void SaveWorkshop(){workshop.SaveMap();stateLabel.text="MAP SAVED";}
-        private void LoadWorkshop(){workshop.LoadMap();stateLabel.text="MAP LOADED — "+workshop.Count+" BLOCKS";}
+        private void NextMapSlot(){workshop.NextSlot();stateLabel.text="MAP SLOT "+(workshop.SelectedSlot+1)+" / 5";}
+        private void SaveWorkshop(){workshop.SaveMap();stateLabel.text="MAP SLOT "+(workshop.SelectedSlot+1)+" SAVED";}
+        private void LoadWorkshop(){workshop.LoadMap();stateLabel.text="MAP SLOT "+(workshop.SelectedSlot+1)+" — "+workshop.Count+" BLOCKS";}
         private void RotateWorkshopBlock(){workshop.RotateSelected();stateLabel.text="SELECTED BLOCK ROTATED";}
         private void DeleteWorkshopBlock(){workshop.DeleteSelected();stateLabel.text="BLOCK DELETED";}
         private void ShrinkWorkshopBlock(){workshop.ScaleSelected(.85f);stateLabel.text="BLOCK RESIZED";}

@@ -9,7 +9,7 @@
 - Local score, coin rewards and cosmetic unlocks.
 
 ## Creation and progression
-- Quick Map Workshop: place up to 300 obstacles by tapping the floor, select and drag them, rotate, resize, delete, save and reload the local map.
+- Quick Map Workshop: place up to 300 obstacles by tapping the floor, select and drag them, rotate, resize, delete, save and reload five local map slots.
 - Full-body replay capture/playback prototype.
 - Cosmetic colour shop, generated texture pattern and local wallet.
 - Local achievement flags for landing milestones.

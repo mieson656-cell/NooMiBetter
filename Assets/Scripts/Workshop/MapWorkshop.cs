@@ -10,10 +10,24 @@ namespace NooMiBetter
         private readonly List<ObstacleDefinition> items = new List<ObstacleDefinition>();
         private readonly List<GameObject> spawned = new List<GameObject>();
         private int selectedIndex = -1;
+        private int selectedSlot;
 
         public bool Active { get; private set; }
         public int Count { get { return items.Count; } }
         public int SelectedIndex { get { return selectedIndex; } }
+        public int SelectedSlot { get { return selectedSlot; } }
+
+        private void Awake()
+        {
+            selectedSlot = Mathf.Clamp(PlayerPrefs.GetInt("nmb_map_slot", 0), 0, 4);
+        }
+
+        public void NextSlot()
+        {
+            selectedSlot = (selectedSlot + 1) % 5;
+            PlayerPrefs.SetInt("nmb_map_slot", selectedSlot);
+            PlayerPrefs.Save();
+        }
 
         public void Toggle()
         {
@@ -153,13 +167,13 @@ namespace NooMiBetter
 
         public void SaveMap()
         {
-            WorkshopSave.Save("quickbuild", items);
+            WorkshopSave.Save("slot_" + selectedSlot, items);
         }
 
         public void LoadMap()
         {
             ClearMap();
-            var saved = WorkshopSave.Load("quickbuild");
+            var saved = WorkshopSave.Load("slot_" + selectedSlot);
             if (saved == null) return;
             foreach (var item in saved)
             {

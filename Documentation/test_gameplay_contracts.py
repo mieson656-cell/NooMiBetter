@@ -34,12 +34,15 @@ for grade in ("Rough", "Clean", "Perfect"):
     assert grade in scorer, f"Missing landing grade: {grade}"
 assert "CheckLanding" in landing and "HasLanded" in landing
 assert "WorkshopSave.Save" in workshop and "WorkshopSave.Load" in workshop
+assert "NextSlot" in workshop and "slot_" in workshop
+assert "nmb_map_slot" in workshop
 assert "items.Count >= 300" in workshop
 assert "AddObstacleAt" in workshop and "MoveSelected" in workshop
 assert "RotateSelected" in workshop and "DeleteSelected" in workshop
 assert "ScaleSelected" in workshop
 assert '"SIZE -"' in runtime and '"SIZE +"' in runtime
 assert '"CLEAR MAP"' in runtime and "ClearWorkshopMap" in runtime
+assert '"NEXT MAP SLOT"' in runtime and "NextMapSlot" in runtime
 assert "Physics.Raycast" in workshop
 assert "IsPointerOverGameObject(Input.GetTouch(i).fingerId)" in workshop
 assert "Input.GetMouseButtonUp(0)) Select(-1)" not in workshop
