@@ -34,6 +34,8 @@ jobs:
           gradle-version: '8.2.1'
       - name: Install Android SDK
         uses: android-actions/setup-android@v3
+      - name: Install Android platform 34
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
       - name: Install web dependencies
         working-directory: web-android
         run: npm install
