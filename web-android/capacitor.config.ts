@@ -3,7 +3,6 @@ const config: CapacitorConfig = {
   appId: 'com.noomibetter.mobile',
   appName: 'NooMiBetter',
   webDir: 'dist',
-  bundledWebRuntime: false,
   android: { allowMixedContent: false }
 };
 export default config;
