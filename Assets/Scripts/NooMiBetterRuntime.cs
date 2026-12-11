@@ -17,7 +17,7 @@ namespace NooMiBetter
         InputField roomInput,serverInput;
         readonly Dictionary<string,Transform> remotePlayers=new Dictionary<string,Transform>();
         Material gymnastMaterial;
-        int coins,score;
+        int coins,score,bestScore;
         bool airborne;
         float flightTime,nextNetworkSend,flightRotation,lastFlightAngle;
         SwingMotor swingMotor;
@@ -31,7 +31,7 @@ namespace NooMiBetter
         private void Awake()
         {
             if(FindObjectsOfType<NooMiBetterApp>().Length>1){Destroy(gameObject);return;}
-            DontDestroyOnLoad(gameObject);coins=PlayerPrefs.GetInt("nmb_coins",0);
+            DontDestroyOnLoad(gameObject);coins=PlayerPrefs.GetInt("nmb_coins",0);bestScore=PlayerPrefs.GetInt("nmb_best_score",0);
         }
         private void Start()
         {
@@ -108,6 +108,7 @@ namespace NooMiBetter
             var scaler=canvasGo.GetComponent<CanvasScaler>();scaler.uiScaleMode=CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution=new Vector2(1080,1920);
             scoreLabel=Label(canvas.transform,"SCORE  0",30,new Vector2(.5f,.96f),new Vector2(700,80));
+            Label(canvas.transform,"BEST  "+bestScore+"  /  LANDINGS  "+PlayerPrefs.GetInt("nmb_landings",0),18,new Vector2(.5f,.865f),new Vector2(750,55)).name="Stats Label";
             walletLabel=Label(canvas.transform,"COINS  "+coins,24,new Vector2(.82f,.99f),new Vector2(300,70));
             stateLabel=Label(canvas.transform,"NOOMIBETTER  /  RAGDOLL TRAINING",22,new Vector2(.5f,.90f),new Vector2(950,70));
             Button(canvas.transform,"FLIP",new Vector2(.17f,.14f),new Vector2(220,105),Flip);
@@ -309,9 +310,13 @@ namespace NooMiBetter
                     LandingGrade grade;
                     int points=TrickScorer.Calculate(flightTime,flightRotation,gymnast.LowestPartVerticalSpeed,out grade);
                     int reward=grade==LandingGrade.Perfect?20:grade==LandingGrade.Clean?10:2;
-                    coins+=reward;score+=points;AchievementTracker.CountLanding(grade==LandingGrade.Perfect);
+                    coins+=reward;score+=points;
+                    int landings=AchievementTracker.CountLanding(grade==LandingGrade.Perfect);
+                    if(score>bestScore){bestScore=score;PlayerPrefs.SetInt("nmb_best_score",bestScore);PlayerPrefs.Save();}
                     LocalProfile.AddCoins(reward);
-                    walletLabel.text="COINS  "+coins;scoreLabel.text="SCORE  "+score;
+                    walletLabel.text="COINS  "+coins;scoreLabel.text="SCORE  "+score+"  /  BEST  "+bestScore;
+                    var stats=GameObject.Find("Stats Label");
+                    if(stats!=null){var statsText=stats.GetComponent<Text>();if(statsText)statsText.text="BEST  "+bestScore+"  /  LANDINGS  "+landings;}
                     stateLabel.text=grade.ToString().ToUpperInvariant()+" LANDING  +"+points+" PTS";
                     landingInProgress=true;StartCoroutine(ResetAfterLanding());
                 }

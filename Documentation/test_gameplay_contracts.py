@@ -57,5 +57,6 @@ assert "Switch the active Build Target to Android" in build_script
 assert "EnsureIcon()" in setup_script and "DrawLine" in setup_script
 assert "swingMotor.OnReleased+=HandleSwingReleased" in runtime
 assert "private void HandleSwingReleased()" in runtime
+assert "nmb_best_score" in runtime and "Stats Label" in runtime
 
 print("PASS: ragdoll grips, swing input, touch controls, scoring, landing, workshop and trampoline contracts")
