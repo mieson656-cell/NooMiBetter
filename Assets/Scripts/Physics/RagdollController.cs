@@ -8,7 +8,7 @@ namespace NooMiBetter
         public Rigidbody Torso { get; private set; }
         public Rigidbody LeftHand { get; private set; }
         public Rigidbody RightHand { get; private set; }
-        public bool IsAttached { get; private set; }
+        public bool IsAttached { get; private set; }\n        public bool IsLeftAttached { get; private set; } = true;\n        public bool IsRightAttached { get; private set; } = true;\n        public bool IsTucked { get; private set; }
         private Rigidbody barAnchor;
         private readonly List<Rigidbody> parts = new List<Rigidbody>();
         private readonly List<ConfigurableJoint> handJoints = new List<ConfigurableJoint>();
@@ -114,7 +114,56 @@ namespace NooMiBetter
             IsAttached=true;
             foreach(var rb in parts){rb.velocity=Vector3.zero;rb.angularVelocity=Vector3.zero;}
         }
-        public void SetMaterial(Material material)
+
+        public void SetHandAttached(bool left,bool right)
+        {
+            ConfigureHand(0,left);ConfigureHand(1,right);
+            IsLeftAttached=left;IsRightAttached=right;IsAttached=left||right;
+        }
+        private void ConfigureHand(int index,bool attached)
+        {
+            if(index<0||index>=handJoints.Count)return;
+            var joint=handJoints[index];if(!joint)return;
+            if(attached){
+                joint.connectedBody=barAnchor;joint.anchor=Vector3.zero;
+                joint.connectedAnchor=joint.transform.position-barAnchor.position;
+                joint.xMotion=joint.yMotion=joint.zMotion=ConfigurableJointMotion.Limited;
+                joint.linearLimit=new SoftJointLimit{limit=.12f};
+            }else{
+                joint.connectedBody=null;
+                joint.xMotion=joint.yMotion=joint.zMotion=ConfigurableJointMotion.Free;
+            }
+        }
+        public void GrabLeft(){SetHandAttached(true,IsRightAttached);}
+        public void GrabRight(){SetHandAttached(IsLeftAttached,true);}
+        public void ReleaseLeft(){SetHandAttached(false,IsRightAttached);}
+        public void ReleaseRight(){SetHandAttached(IsLeftAttached,false);}
+        public void SetTucked(bool value){IsTucked=value;}
+        public void Pump(float direction)
+        {
+            if(!IsAttached||Torso==null)return;
+            float input=Mathf.Clamp(direction,-1f,1f);
+            float angular=Vector3.Dot(Torso.angularVelocity,Vector3.forward);
+            float assist=Mathf.Clamp(3.5f-Mathf.Abs(angular),.5f,3.5f);
+            Vector3 torque=Vector3.forward*(input*5.5f+Mathf.Sign(input==0?1:input)*assist*.35f);
+            foreach(var rb in parts)rb.AddTorque(torque*(rb==Torso?1f:.12f),ForceMode.Acceleration);
+        }
+        public void ApplyTrick(float direction,float strength=9f)
+        {
+            if(!Torso)return;
+            float sign=Mathf.Sign(direction==0?1:direction);
+            Torso.AddTorque(Vector3.forward*sign*strength,ForceMode.Impulse);
+            Torso.AddForce(Vector3.up*1.1f,ForceMode.Impulse);
+            foreach(var rb in parts)if(rb!=Torso)rb.AddTorque(Vector3.forward*sign*strength*.12f,ForceMode.Impulse);
+        }
+        private void FixedUpdate()
+        {
+            if(!IsTucked||Torso==null)return;
+            Vector3 chest=Torso.worldCenterOfMass;
+            foreach(var rb in parts)if(rb.name.Contains("Thigh"))rb.AddForce((chest-rb.worldCenterOfMass).normalized*5f,ForceMode.Acceleration);
+            foreach(var rb in parts)if(rb.name.Contains("Shin"))rb.AddForce((chest-rb.worldCenterOfMass).normalized*2.5f,ForceMode.Acceleration);
+        }
+\n        public void SetMaterial(Material material)
         {
             foreach(var rb in parts){var renderer=rb.GetComponent<Renderer>();if(renderer)renderer.material=material;}
         }
@@ -138,6 +187,6 @@ namespace NooMiBetter
         {
             get { float y=float.MaxValue;foreach(var rb in parts) y=Mathf.Min(y,rb.position.y);return y; }
         }
-        public Vector3 Position { get { return Torso ? Torso.position : Vector3.zero; } }
+        public float LowestPartVerticalSpeed { get { float y=float.MaxValue; Rigidbody lowest=null; foreach(var rb in parts) if(rb.position.y<y){y=rb.position.y;lowest=rb;} return lowest?Mathf.Abs(lowest.velocity.y):0f; } }\n        public float AngularSpeed { get { return Torso ? Torso.angularVelocity.magnitude : 0f; } }\n        public Vector3 Position { get { return Torso ? Torso.position : Vector3.zero; } }
     }
 }
