@@ -13,7 +13,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python Documentation/validate_project.py
+      - name: Install C# syntax parser
+        run: python -m pip install --disable-pip-version-check tree-sitter tree-sitter-c-sharp
+      - name: Validate Unity project sources
+        run: |
+          python Documentation/validate_project.py
+          python Documentation/validate_csharp_syntax.py
+          python Documentation/test_gameplay_contracts.py
       - uses: actions/setup-node@v4
         with:
           node-version: 22
