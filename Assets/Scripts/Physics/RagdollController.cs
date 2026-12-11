@@ -214,5 +214,6 @@ namespace NooMiBetter
         public float LowestPartVerticalSpeed { get { float y=float.MaxValue; Rigidbody lowest=null; foreach(var rb in parts) if(rb.position.y<y){y=rb.position.y;lowest=rb;} return lowest?Mathf.Abs(lowest.velocity.y):0f; } }
         public float AngularSpeed { get { return Torso ? Torso.angularVelocity.magnitude : 0f; } }
         public Vector3 Position { get { return Torso ? Torso.position : Vector3.zero; } }
+        public Rigidbody[] GetBodies() { return parts.ToArray(); }
     }
 }

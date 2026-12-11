@@ -37,7 +37,7 @@ namespace NooMiBetter
         {
             PerformanceSettings.ApplyLowPower(PlayerPrefs.GetInt("nmb_low_power",0)==1);
             BuildWorld();BuildHud();
-            replay=gameObject.AddComponent<ReplayRecorder>();replay.target=gymnast.Torso;replay.enabled=false;
+            replay=gameObject.AddComponent<ReplayRecorder>();replay.target=gymnast.Torso;replay.targets=gymnast.GetBodies();replay.enabled=false;
             ApplySkin();
             multiplayer=gameObject.AddComponent<MultiplayerRelayClient>();
             multiplayer.OnRemotePose+=OnRemotePose;
@@ -200,15 +200,21 @@ namespace NooMiBetter
         private void ToggleReplay()
         {
             if(!recordingReplay){replay.Begin();recordingReplay=true;stateLabel.text="REPLAY RECORDING";}
-            else{replay.End();recordingReplay=false;stateLabel.text="REPLAY SAVED IN MEMORY";StartCoroutine(PlayReplay());}
+            else{
+                replay.End();recordingReplay=false;
+                if(replay.Frames.Count>1){replay.BeginPlayback();stateLabel.text="PLAYING FULL-BODY REPLAY";StartCoroutine(PlayReplay());}
+                else stateLabel.text="REPLAY TOO SHORT — TRY AGAIN";
+            }
         }
         private IEnumerator PlayReplay()
         {
             var frames=replay.Frames;
             for(int i=0;i<frames.Count;i++){
                 replay.ApplyFrame(i);
-                yield return null;
+                yield return new WaitForSecondsRealtime(1f/Mathf.Clamp(replay.sampleRate,1f,60f));
             }
+            replay.EndPlayback();
+            stateLabel.text="REPLAY FINISHED";
         }
         private void ToggleGrab()
         {

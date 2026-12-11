@@ -15,6 +15,7 @@ landing = read("Assets/Scripts/Gameplay/LandingDetector.cs")
 workshop = read("Assets/Scripts/Workshop/MapWorkshop.cs")
 trampoline = read("Assets/Scripts/Gameplay/TrampolinePad.cs")
 hold = read("Assets/Scripts/Gameplay/HoldActionButton.cs")
+replay = read("Assets/Scripts/Systems/ReplayRecorder.cs")
 
 for method in ("SetHandAttached", "GrabLeft", "GrabRight", "ReleaseLeft", "ReleaseRight", "Pump(float direction)", "SetTucked", "ApplyTrick", "Bounce", "ResetBodyFree", "SetParallelBarsMode"):
     assert method in ragdoll, f"Missing ragdoll gameplay contract: {method}"
@@ -37,5 +38,9 @@ assert "OnCollisionEnter" in trampoline and "gymnast.Bounce" in trampoline
 assert "IPointerDownHandler" in hold and "IPointerUpHandler" in hold
 assert "gymnast.Pump(direction)" in hold
 assert "StopHold" in hold and "SetTucked(false)" in hold
+assert "GetBodies()" in ragdoll
+assert "BeginPlayback" in replay and "EndPlayback" in replay
+assert "frame.positions" in replay and "frame.rotations" in replay
+assert "replay.targets=gymnast.GetBodies()" in runtime
 
 print("PASS: ragdoll grips, swing input, touch controls, scoring, landing, workshop and trampoline contracts")
