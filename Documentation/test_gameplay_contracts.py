@@ -22,7 +22,7 @@ for method in ("SetHandAttached", "GrabLeft", "GrabRight", "ReleaseLeft", "Relea
 for key in ("KeyCode.Space", "KeyCode.LeftShift", "KeyCode.Q", "KeyCode.E", "KeyCode.A", "KeyCode.D"):
     assert key in swing, f"Missing keyboard binding: {key}"
 
-for control in ('"PUMP"', '"TUCK"', '"RELEASE L"', '"RELEASE R"', '"WORKSHOP"', '"SAVE MAP"', '"LOAD MAP"'):
+for control in ('"PUMP"', '"TUCK"', '"RELEASE L"', '"RELEASE R"', '"WORKSHOP"', '"SAVE MAP"', '"LOAD MAP"', '"HIGH BAR"', '"TRAMPOLINE"'):
     assert control in runtime, f"Missing UI control: {control}"
 
 for grade in ("Rough", "Clean", "Perfect"):
