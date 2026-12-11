@@ -17,7 +17,8 @@ An independent Unity 3D ragdoll-gymnastics game prototype for Android. It uses o
 - Follow camera, landing detection, trick scoring, local coins and cosmetic unlocks.
 - Trampoline bounce prototype and training course props.
 - Full-body replay capture and playback prototype (up to 90 seconds), plus an in-game quick guide.
-- Quick Map Workshop: place, select, drag, rotate, resize, delete, save and reload up to 300 obstacles.
+- Quick Map Workshop: place, select, drag, rotate, resize, delete, save and reload up to 300 obstacles across five local slots.
+- Persistent landing badges and an in-game quick guide for controls and modes.
 - Optional relay-based multiplayer room prototype.
 
 See [Documentation/FEATURES.md](Documentation/FEATURES.md) for implemented systems and known limitations.
