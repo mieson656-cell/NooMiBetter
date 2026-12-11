@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#101522" />
+  <title>NooMiBetter</title>
+</head>
+<body>
+  <main id="game">
+    <canvas id="world"></canvas>
+    <div class="topbar"><div class="brand">NOOMI<span>BETTER</span></div><div class="stats"><span id="flipCount">0</span><small>САЛЬТО</small></div><div class="hint" id="hint">Зажми GRAB, чтобы поймать перекладину</div></div>
+    <div class="controls left">
+      <button data-control="left" class="round">◀</button>
+      <button data-control="right" class="round">▶</button>
+      <button data-control="tuck" class="round tuck">↧<small>GROUP</small></button>
+    </div>
+    <div class="controls right">
+      <button data-control="slow" class="pill">SLOW-MO</button>
+      <button data-control="grab" class="grab">GRAB</button>
+      <button data-control="restart" class="pill">↻ RESTART</button>
+    </div>
+    <div class="bottom-note">NOOMIBETTER · PHYSICS PLAYGROUND</div>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
