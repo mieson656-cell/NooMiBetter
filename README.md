@@ -12,11 +12,11 @@ An independent Unity 3D ragdoll-gymnastics game prototype for Android. It uses o
 ## Current gameplay systems
 
 - Articulated 14-body gymnast: torso, head, upper arms, forearms, hands, thighs, shins and feet.
-- Independent left/right grip and release on the high bar and playable parallel-bars mode.
+- Independent left/right grip anchors on the high bar and separate physical rail anchors in parallel-bars mode.
 - Swing pumping, tuck, flip impulses, touch hold controls and desktop keyboard controls.
 - Follow camera, landing detection, trick scoring, local coins and cosmetic unlocks.
 - Trampoline bounce prototype and training course props.
-- Full-body replay capture and playback prototype.
+- Full-body replay capture and playback prototype (up to 90 seconds), plus an in-game quick guide.
 - Quick Map Workshop: place, select, drag, rotate, resize, delete, save and reload up to 300 obstacles.
 - Optional relay-based multiplayer room prototype.
 
