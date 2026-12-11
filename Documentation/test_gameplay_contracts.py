@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Source-level gameplay contracts. These checks do not replace Unity play-mode tests."""
+import pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+def read(path):
+    return (ROOT / path).read_text(encoding="utf-8")
+
+ragdoll = read("Assets/Scripts/Physics/RagdollController.cs")
+runtime = read("Assets/Scripts/NooMiBetterRuntime.cs")
+swing = read("Assets/Scripts/Gameplay/SwingMotor.cs")
+scorer = read("Assets/Scripts/Gameplay/TrickScorer.cs")
+landing = read("Assets/Scripts/Gameplay/LandingDetector.cs")
+workshop = read("Assets/Scripts/Workshop/MapWorkshop.cs")
+trampoline = read("Assets/Scripts/Gameplay/TrampolinePad.cs")
+
+for method in ("SetHandAttached", "GrabLeft", "GrabRight", "ReleaseLeft", "ReleaseRight", "Pump(float direction)", "SetTucked", "ApplyTrick", "Bounce"):
+    assert method in ragdoll, f"Missing ragdoll gameplay contract: {method}"
+
+for key in ("KeyCode.Space", "KeyCode.LeftShift", "KeyCode.Q", "KeyCode.E", "KeyCode.A", "KeyCode.D"):
+    assert key in swing, f"Missing keyboard binding: {key}"
+
+for control in ('"PUMP"', '"TUCK"', '"RELEASE L"', '"RELEASE R"', '"WORKSHOP"', '"SAVE MAP"', '"LOAD MAP"'):
+    assert control in runtime, f"Missing UI control: {control}"
+
+for grade in ("Rough", "Clean", "Perfect"):
+    assert grade in scorer, f"Missing landing grade: {grade}"
+assert "CheckLanding" in landing and "HasLanded" in landing
+assert "WorkshopSave.Save" in workshop and "WorkshopSave.Load" in workshop
+assert "items.Count>=300" in workshop
+assert "OnCollisionEnter" in trampoline and "gymnast.Bounce" in trampoline
+
+print("PASS: ragdoll grips, swing input, touch controls, scoring, landing, workshop and trampoline contracts")

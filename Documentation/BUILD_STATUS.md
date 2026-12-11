@@ -1,10 +1,11 @@
 # Build status
 
-- Source archive: generated locally
-- Project validation script: passed
-- Multiplayer relay integration test: passed for room creation, joining, state relay and unauthorized participant rejection
-- Android APK: not built
-- Device testing: not performed
-- Unity Editor / Android SDK / NDK: unavailable in the authoring environment
+- Unity project target: 2022.3.62f1.
+- Source validation: GitHub Actions checks required files, JSON/XML, C# delimiters and gameplay source contracts.
+- Gameplay source added: independent hand grips, pump/tuck/trick controls, landing grades, follow camera, trampoline prototype and local quick-build map workshop.
+- Multiplayer relay integration: source and server integration checks are present.
+- Unity Android APK: not built; the repository currently has no Unity license secret.
+- Device testing: not performed.
+- Unity Editor / Android SDK / NDK are not available in the authoring environment.
 
-A successful source validation is not equivalent to a successful Unity Android build.
+A green source-validation workflow does not mean C# compilation, physics validation or Android packaging succeeded. APK generation remains gated on a valid Unity license and a real Unity build.
