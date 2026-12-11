@@ -133,6 +133,7 @@ namespace NooMiBetter
         public void ReleaseLeft(){SetHandAttached(false,IsRightAttached);}
         public void ReleaseRight(){SetHandAttached(IsLeftAttached,false);}
         public void SetTucked(bool value){IsTucked=value;}
+        public void Bounce(float impulse){foreach(var rb in parts)rb.AddForce(Vector3.up*impulse,ForceMode.VelocityChange);}
         public void Pump(float direction)
         {
             if(!IsAttached||Torso==null)return;

@@ -23,6 +23,7 @@ namespace NooMiBetter
         LandingDetector landingDetector;
         GymnastCameraRig cameraRig;
         bool landingInProgress;
+        MapWorkshop workshop;
 
         private void Awake()
         {
@@ -70,6 +71,28 @@ namespace NooMiBetter
             swingMotor=gameObject.AddComponent<SwingMotor>();swingMotor.gymnast=gymnast;
             landingDetector=gameObject.AddComponent<LandingDetector>();landingDetector.gymnast=gymnast;
             cameraRig=camera.gameObject.AddComponent<GymnastCameraRig>();cameraRig.target=gymnast.Torso.transform;
+            workshop=gameObject.AddComponent<MapWorkshop>();
+            BuildTrainingEquipment();
+        }
+        private void BuildTrainingEquipment()
+        {
+            foreach(float x in new[]{-1.6f,1.6f}){
+                var supportA=GameObject.CreatePrimitive(PrimitiveType.Cube);supportA.name="Parallel Bar Support";
+                supportA.transform.position=new Vector3(x,0f,2.1f);supportA.transform.localScale=new Vector3(.1f,1.9f,.1f);
+                supportA.GetComponent<Renderer>().material=Mat(new Color(.3f,.38f,.5f));
+                var supportB=GameObject.CreatePrimitive(PrimitiveType.Cube);supportB.name="Parallel Bar Support";
+                supportB.transform.position=new Vector3(x,0f,3.3f);supportB.transform.localScale=new Vector3(.1f,1.9f,.1f);
+                supportB.GetComponent<Renderer>().material=Mat(new Color(.3f,.38f,.5f));
+            }
+            foreach(float z in new[]{2.1f,3.3f}){
+                var rail=GameObject.CreatePrimitive(PrimitiveType.Cylinder);rail.name="Parallel Bar";
+                rail.transform.position=new Vector3(0,.95f,z);rail.transform.rotation=Quaternion.Euler(0,0,90);
+                rail.transform.localScale=new Vector3(.055f,1.65f,.055f);rail.GetComponent<Renderer>().material=Mat(new Color(.1f,.75f,.95f));
+            }
+            var pad=GameObject.CreatePrimitive(PrimitiveType.Cube);pad.name="Spring Trampoline";
+            pad.transform.position=new Vector3(0,-1.02f,-2.1f);pad.transform.localScale=new Vector3(2.2f,.22f,1.4f);
+            pad.GetComponent<Renderer>().material=Mat(new Color(.15f,.85f,.55f));
+            var spring=pad.AddComponent<TrampolinePad>();spring.gymnast=gymnast;
         }
         private void BuildHud()
         {
@@ -97,6 +120,10 @@ namespace NooMiBetter
             Button(canvas.transform,"SKIN / SHOP",new Vector2(.2f,.82f),new Vector2(260,75),BuySkin);
             Button(canvas.transform,"TEXTURE LAB",new Vector2(.8f,.82f),new Vector2(260,75),GenerateSkin);
             Button(canvas.transform,"REPLAY",new Vector2(.5f,.82f),new Vector2(220,75),ToggleReplay);
+            Button(canvas.transform,"WORKSHOP",new Vector2(.5f,.72f),new Vector2(260,72),ToggleWorkshop);
+            Button(canvas.transform,"ADD BLOCK",new Vector2(.2f,.65f),new Vector2(230,70),AddWorkshopBlock);
+            Button(canvas.transform,"SAVE MAP",new Vector2(.5f,.65f),new Vector2(230,70),SaveWorkshop);
+            Button(canvas.transform,"LOAD MAP",new Vector2(.8f,.65f),new Vector2(230,70),LoadWorkshop);
         }
         private Text Label(Transform parent,string value,int size,Vector2 anchor,Vector2 dimensions)
         {
@@ -144,6 +171,10 @@ namespace NooMiBetter
             gymnastMaterial.mainTexture=generatedSkin;gymnast.SetMaterial(gymnastMaterial);
             stateLabel.text="TEXTURE LAB — PATTERN APPLIED";
         }
+        private void ToggleWorkshop(){workshop.Toggle();stateLabel.text=workshop.Active?"WORKSHOP ACTIVE — ADD OBSTACLES":"TRAINING MODE";}
+        private void AddWorkshopBlock(){workshop.AddObstacle();stateLabel.text="WORKSHOP BLOCKS: "+workshop.Count;}
+        private void SaveWorkshop(){workshop.SaveMap();stateLabel.text="MAP SAVED";}
+        private void LoadWorkshop(){workshop.LoadMap();stateLabel.text="MAP LOADED — "+workshop.Count+" BLOCKS";}
         private void ToggleReplay()
         {
             if(!recordingReplay){replay.Begin();recordingReplay=true;stateLabel.text="REPLAY RECORDING";}
